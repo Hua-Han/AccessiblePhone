@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eldershell.core.domain.SpeechQueueTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:19:10" hostname="H000H" time="0.009">
+  <properties/>
+  <testcase name="同优先级先进先出" classname="com.eldershell.core.domain.SpeechQueueTest" time="0.005"/>
+  <testcase name="队列满时丢弃最低优先级队尾" classname="com.eldershell.core.domain.SpeechQueueTest" time="0.001"/>
+  <testcase name="相同去重键5分钟内只保留一条" classname="com.eldershell.core.domain.SpeechQueueTest" time="0.0"/>
+  <testcase name="ack移除队首" classname="com.eldershell.core.domain.SpeechQueueTest" time="0.001"/>
+  <testcase name="高优先级插到队首" classname="com.eldershell.core.domain.SpeechQueueTest" time="0.0"/>
+  <testcase name="超过去重窗口可再次入队" classname="com.eldershell.core.domain.SpeechQueueTest" time="0.0"/>
+  <testcase name="空队列peek返回null" classname="com.eldershell.core.domain.SpeechQueueTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

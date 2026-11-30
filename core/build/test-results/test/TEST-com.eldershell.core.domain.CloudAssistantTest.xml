@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eldershell.core.domain.CloudAssistantTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:19:10" hostname="H000H" time="0.016">
+  <properties/>
+  <testcase name="toAction 未知意图返回 null" classname="com.eldershell.core.domain.CloudAssistantTest" time="0.002"/>
+  <testcase name="toAction 本地动作映射设提醒" classname="com.eldershell.core.domain.CloudAssistantTest" time="0.0"/>
+  <testcase name="userPrompt 包含长辈原话" classname="com.eldershell.core.domain.CloudAssistantTest" time="0.01"/>
+  <testcase name="prompt 包含安全边界约束" classname="com.eldershell.core.domain.CloudAssistantTest" time="0.001"/>
+  <testcase name="toAction 映射 outgoing_action" classname="com.eldershell.core.domain.CloudAssistantTest" time="0.0"/>
+  <testcase name="toAction 映射 answer 闲聊" classname="com.eldershell.core.domain.CloudAssistantTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

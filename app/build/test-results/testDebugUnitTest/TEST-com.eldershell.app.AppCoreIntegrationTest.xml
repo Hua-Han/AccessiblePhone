@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eldershell.app.AppCoreIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:21:40" hostname="H000H" time="0.059">
+  <properties/>
+  <testcase name="拦截引擎在 app 环境可正常使用" classname="com.eldershell.app.AppCoreIntegrationTest" time="0.051"/>
+  <testcase name="浮层调度器在 app 环境可正常使用" classname="com.eldershell.app.AppCoreIntegrationTest" time="0.001"/>
+  <testcase name="意图解析器在 app 环境可正常使用" classname="com.eldershell.app.AppCoreIntegrationTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

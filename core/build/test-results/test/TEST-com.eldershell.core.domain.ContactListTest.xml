@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eldershell.core.domain.ContactListTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:19:10" hostname="H000H" time="0.018">
+  <properties/>
+  <testcase name="无紧急联系人返回null" classname="com.eldershell.core.domain.ContactListTest" time="0.008"/>
+  <testcase name="紧急联系人永远排第一" classname="com.eldershell.core.domain.ContactListTest" time="0.007"/>
+  <testcase name="紧急联系人获取" classname="com.eldershell.core.domain.ContactListTest" time="0.0"/>
+  <testcase name="非紧急联系人按sortOrder升序" classname="com.eldershell.core.domain.ContactListTest" time="0.001"/>
+  <testcase name="sortOrder相同按姓名排序" classname="com.eldershell.core.domain.ContactListTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

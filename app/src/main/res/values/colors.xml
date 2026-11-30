@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌主色（深蓝，高对比） -->
+    <color name="brand">#123C69</color>
+    <color name="brand_dark">#0B2A4A</color>
+    <!-- 语义色 -->
+    <color name="ok">#146C43</color>
+    <color name="ok_bg">#D1E7DD</color>
+    <color name="stop">#A3231B</color>
+    <color name="stop_bg">#F8D7DA</color>
+    <color name="warn_bg">#FFF3CD</color>
+    <color name="warn_ink">#4A3400</color>
+    <!-- 中性色（高对比黑白） -->
+    <color name="ink">#1A1A1A</color>
+    <color name="ink_soft">#3A3A3A</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="paper_soft">#F5F5F2</color>
+    <color name="line">#8A8A86</color>
+</resources>

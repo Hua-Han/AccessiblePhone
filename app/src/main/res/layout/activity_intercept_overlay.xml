@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/stop_bg"
+    android:padding="24dp"
+    android:gravity="center">
+
+    <TextView
+        android:id="@+id/intercept_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="@color/stop"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp"
+        android:contentDescription="@null"
+        android:text="这可能是广告。" />
+
+    <TextView
+        android:id="@+id/countdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textSize="22sp"
+        android:textColor="@color/stop"
+        android:gravity="center"
+        android:text="30 秒不点，就当作「不装」" />
+
+    <!-- 默认焦点：红色「不是」 -->
+    <Button
+        android:id="@+id/btnNot"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_marginTop="32dp"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/stop"
+        android:text="不是，我不要"
+        android:contentDescription="不是，我不要。点这里退回。" />
+
+    <Button
+        android:id="@+id/btnYes"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_marginTop="16dp"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/ok"
+        android:text="是，我要装"
+        android:contentDescription="是，我要装。点这里继续安装。" />
+
+</LinearLayout>

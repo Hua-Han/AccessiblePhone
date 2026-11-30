@@ -1,0 +1,8 @@
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\AssistantIntentParserTest.kt
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\CloudAssistantTest.kt
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\ContactAndMedicationTest.kt
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\DomainModelTest.kt
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\InterceptEngineTest.kt
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\MisTouchAndSpeechTest.kt
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\OverlayDispatcherTest.kt
+D:\AccessiblePhone\core\src\test\java\com\eldershell\core\domain\ScamAndDedupTest.kt

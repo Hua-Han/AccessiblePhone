@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/paper"
+    android:padding="20dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="@color/ink"
+        android:gravity="center"
+        android:contentDescription="@null"
+        android:text="问 AI" />
+
+    <TextView
+        android:id="@+id/ai_status"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="20dp"
+        android:textSize="28sp"
+        android:textColor="@color/ink"
+        android:gravity="center"
+        android:lineSpacingExtra="8dp"
+        android:text="按住下面的按钮说话，\n想问什么都行。" />
+
+    <!-- 大按钮：按住说话 -->
+    <Button
+        android:id="@+id/ai_talk_button"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/brand"
+        android:text="按住说话"
+        android:contentDescription="按住说话，松开就结束。想问什么都可以说。" />
+
+    <Button
+        android:id="@+id/ai_back"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="12dp"
+        android:textSize="24sp"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/brand"
+        android:text="@string/back_home"
+        android:contentDescription="回桌面" />
+
+</LinearLayout>

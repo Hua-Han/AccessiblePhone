@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            android:gravity="center"
+            android:contentDescription="@null"
+            android:text="吃药提醒" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textSize="24sp"
+            android:textColor="@color/ink"
+            android:text="药名" />
+
+        <EditText
+            android:id="@+id/med_name"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:textSize="26sp"
+            android:hint="例如：降压药"
+            android:inputType="text"
+            android:contentDescription="输入药名" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="24sp"
+            android:textColor="@color/ink"
+            android:text="吃药时间（可多选）" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/time_morning"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:textSize="22sp"
+                android:textColor="@color/paper"
+                android:backgroundTint="@color/brand"
+                android:text="早上" />
+
+            <Button
+                android:id="@+id/time_noon"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:textSize="22sp"
+                android:textColor="@color/paper"
+                android:backgroundTint="@color/brand"
+                android:text="中午" />
+
+            <Button
+                android:id="@+id/time_evening"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:textSize="22sp"
+                android:textColor="@color/paper"
+                android:backgroundTint="@color/brand"
+                android:text="晚上" />
+
+            <Button
+                android:id="@+id/time_bedtime"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:textSize="22sp"
+                android:textColor="@color/paper"
+                android:backgroundTint="@color/brand"
+                android:text="睡前" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/med_back"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="20dp"
+            android:textSize="24sp"
+            android:textColor="@color/paper"
+            android:backgroundTint="@color/brand"
+            android:text="@string/back_home"
+            android:contentDescription="回桌面" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/home_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/paper"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp">
+
+    <!-- 顶部：时间 + 状态提示条 -->
+    <TextView
+        android:id="@+id/home_clock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="@color/ink"
+        android:gravity="center_horizontal"
+        android:contentDescription="@null"
+        android:text="10:00" />
+
+    <!-- 常驻提示条（新消息 / 未接来电 / 未吃药） -->
+    <TextView
+        android:id="@+id/home_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="20sp"
+        android:textColor="@color/warn_ink"
+        android:background="@color/warn_bg"
+        android:padding="12dp"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <!-- 2×3 大卡片网格 -->
+    <GridLayout
+        android:id="@+id/home_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp"
+        android:columnCount="2"
+        android:rowCount="3"
+        android:alignmentMode="alignMargins"
+        android:useDefaultMargins="true" />
+
+    <!-- 底部：所有软件 大按钮 -->
+    <Button
+        android:id="@+id/home_all_apps"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="12dp"
+        android:textSize="24sp"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/brand"
+        android:text="@string/home_apps"
+        android:contentDescription="所有软件，点开查看和打开手机上装的软件" />
+
+</LinearLayout>

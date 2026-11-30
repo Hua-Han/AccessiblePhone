@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eldershell.core.domain.AssistantIntentParserTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:19:09" hostname="H000H" time="0.096">
+  <properties/>
+  <testcase name="parse 纯问答" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.066"/>
+  <testcase name="parse 超范围动作返回 null（转账）" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.0"/>
+  <testcase name="本地兜底识别吃药提醒" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.005"/>
+  <testcase name="parse 本机动作设吃药提醒" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.0"/>
+  <testcase name="parse 对外动作打电话" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.001"/>
+  <testcase name="本地兜底识别不了返回 null（不硬猜）" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.0"/>
+  <testcase name="parse 意图类别大小写与别名兼容" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.004"/>
+  <testcase name="本地兜底识别发视频" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.0"/>
+  <testcase name="本地兜底识别打电话" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.0"/>
+  <testcase name="本地兜底识别找软件" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.004"/>
+  <testcase name="本地兜底提取目标人排除停用词" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.009"/>
+  <testcase name="parse 未知意图返回 null" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.0"/>
+  <testcase name="parse 超范围动作返回 null（代发消息）" classname="com.eldershell.core.domain.AssistantIntentParserTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

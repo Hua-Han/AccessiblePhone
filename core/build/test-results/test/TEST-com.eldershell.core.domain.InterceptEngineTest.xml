@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eldershell.core.domain.InterceptEngineTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:19:10" hostname="H000H" time="0.006">
+  <properties/>
+  <testcase name="命中诱导文案判疑似广告" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.003"/>
+  <testcase name="系统安装器即使含诱导词也不拦" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="撤销白名单后恢复拦截" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="白名单来源不再拦" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="非系统来源含安装字样仍拦" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.001"/>
+  <testcase name="普通页面不拦" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="含安装或下载但无诱导词判不确定" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="点不是清零连续放行计数" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="不同来源不去重" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="30秒内同来源去重" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="官方应用商店内不拦" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="连续两次放行才进白名单" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <testcase name="系统安装器界面不拦" classname="com.eldershell.core.domain.InterceptEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

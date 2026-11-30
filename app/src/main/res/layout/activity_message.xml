@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/paper"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="@color/ink"
+        android:gravity="center"
+        android:contentDescription="@null"
+        android:text="消息" />
+
+    <TextView
+        android:id="@+id/message_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp"
+        android:textSize="26sp"
+        android:textColor="@color/ink"
+        android:lineSpacingExtra="8dp"
+        android:gravity="top|start"
+        android:text="暂时没有新消息。" />
+
+    <Button
+        android:id="@+id/message_back"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="12dp"
+        android:textSize="24sp"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/brand"
+        android:text="@string/back_home"
+        android:contentDescription="回桌面" />
+
+</LinearLayout>

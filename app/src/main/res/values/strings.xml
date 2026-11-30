@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">安心桌面</string>
+    <string name="accessibility_service_label">安心桌面·长辈助手</string>
+    <string name="accessibility_service_description">帮助识别广告和误触，读出微信消息，一键接打电话。需要开启此服务才能提供看护。</string>
+    <string name="notification_listener_label">安心桌面·消息朗读</string>
+
+    <!-- 首页大按钮 -->
+    <string name="home_call">打电话</string>
+    <string name="home_video">视频通话</string>
+    <string name="home_message">看消息</string>
+    <string name="home_ai">问 AI</string>
+    <string name="home_medicine">吃药提醒</string>
+    <string name="home_apps">所有软件</string>
+
+    <!-- 通用 -->
+    <string name="back_home">回桌面</string>
+    <string name="btn_yes">是</string>
+    <string name="btn_no">不是</string>
+    <string name="btn_taken">我吃了</string>
+    <string name="btn_later">10 分钟后再提醒</string>
+</resources>
