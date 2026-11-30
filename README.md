@@ -4,7 +4,7 @@
 
 ## 构建环境
 
-已在本机搭好完整安卓工具链（`D:/AccessiblePhone/.toolchain/`），无需额外安装：
+已在本机搭好完整安卓工具链（`D:/AccessiblePhone/.toolchain/`），无需额外安装：片
 
 | 组件 | 位置 | 版本 |
 |---|---|---|
