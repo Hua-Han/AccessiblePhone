@@ -1,28 +1,46 @@
 package com.eldershell.app.ui
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import android.view.View
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.eldershell.app.ElderShellApp
 import com.eldershell.app.databinding.ActivityMessageBinding
-import com.eldershell.core.domain.MessageDeduper
 import com.eldershell.core.domain.MessageEntry
+import com.eldershell.core.domain.SpeechPriority
+import kotlinx.coroutines.launch
 
 /**
- * 消息列表（设计文档 P06）。
- *
- * 展示通知监听抓到的微信/短信消息，支持「一条一条念」「再念一遍」。
- * 不含内容的通知降级为「有一条新消息」，不猜内容。
+ * 消息列表：展示通知监听抓到的消息，支持逐条「再念一遍」。
  */
-class MessageActivity : AppCompatActivity() {
+class MessageActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMessageBinding
-    private val deduper = MessageDeduper()
+    private val adapter = MessageAdapter { speak(it) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMessageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // V1 占位：从消息存储读取；后续里程碑接入 Room
-        binding.messageList.text = "暂时没有新消息。\n\n有人发消息时，这里会显示并念给您听。"
+        binding.messageRecycler.layoutManager = LinearLayoutManager(this)
+        binding.messageRecycler.adapter = adapter
+        binding.messageBack.setOnClickListener { finish() }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                ElderShellApp.app.messageRepository.messages().collect { list ->
+                    adapter.submit(list)
+                    binding.messageEmpty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+                }
+            }
+        }
+    }
+
+    private fun speak(m: MessageEntry) {
+        val text = if (m.hasContent) "${m.sender}发来消息：${m.text}" else "${m.sender}发来一条新消息"
+        ElderShellApp.app.speechManager.enqueue(text, SpeechPriority.NEW_MESSAGE)
     }
 }

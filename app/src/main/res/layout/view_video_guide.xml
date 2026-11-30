@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    android:orientation="vertical"
+    android:background="@drawable/bg_guide"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/guide_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/paper"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp" />
+
+    <Button
+        android:id="@+id/guide_dismiss"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="16dp"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/brand"
+        android:backgroundTint="@color/paper"
+        android:text="知道了"
+        android:contentDescription="关闭引导" />
+
+</LinearLayout>

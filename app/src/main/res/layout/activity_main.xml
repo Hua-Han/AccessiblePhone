@@ -4,34 +4,57 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/paper"
+    android:background="@color/home_bg"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
-    android:paddingTop="16dp"
+    android:paddingTop="8dp"
     android:paddingBottom="16dp">
 
-    <!-- 顶部：时间 + 状态提示条 -->
+    <!-- 顶部：问候 + 时间 + 日期 -->
+    <TextView
+        android:id="@+id/home_greet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        android:textColor="@color/ink_soft_v2"
+        android:gravity="center_horizontal"
+        android:contentDescription="@null"
+        android:text="下午好" />
+
     <TextView
         android:id="@+id/home_clock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="36sp"
+        android:layout_marginTop="2dp"
+        android:textSize="52sp"
         android:textStyle="bold"
         android:textColor="@color/ink"
         android:gravity="center_horizontal"
         android:contentDescription="@null"
         android:text="10:00" />
 
+    <TextView
+        android:id="@+id/home_date"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
+        android:textColor="@color/ink_soft_v2"
+        android:gravity="center_horizontal"
+        android:contentDescription="@null"
+        android:text="11月30日 · 星期日" />
+
     <!-- 常驻提示条（新消息 / 未接来电 / 未吃药） -->
     <TextView
         android:id="@+id/home_banner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="20sp"
-        android:textColor="@color/warn_ink"
-        android:background="@color/warn_bg"
-        android:padding="12dp"
+        android:layout_marginTop="10dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/paper"
+        android:background="@drawable/bg_banner"
+        android:padding="13dp"
         android:gravity="center"
         android:visibility="gone" />
 
@@ -41,21 +64,22 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:columnCount="2"
         android:rowCount="3"
         android:alignmentMode="alignMargins"
         android:useDefaultMargins="true" />
 
-    <!-- 底部：所有软件 大按钮 -->
+    <!-- 底部：所有软件 大按钮（黑） -->
     <Button
         android:id="@+id/home_all_apps"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
+        android:layout_height="62dp"
         android:layout_marginTop="12dp"
-        android:textSize="24sp"
+        android:textSize="20sp"
+        android:textStyle="bold"
         android:textColor="@color/paper"
-        android:backgroundTint="@color/brand"
+        android:backgroundTint="@color/black"
         android:text="@string/home_apps"
         android:contentDescription="所有软件，点开查看和打开手机上装的软件" />
 

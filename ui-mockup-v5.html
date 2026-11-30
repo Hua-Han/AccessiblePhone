@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安心桌面 · 主页 UI v5（质感 + 色号 + 你的图标）</title>
+<style>
+  :root{
+    --bg-top:#F7F7F9; --bg-bottom:#EFEFF2;   /* 浅灰底（带细微渐变） */
+    --card:#FFFFFF;                          /* 白卡 */
+    --black:#1D1D1F;                         /* 重点黑 */
+    --black-2:#2C2C2F;                       /* 黑渐变第二档 */
+    --ink:#1D1D1F;
+    --ink-soft:#86868B;                      /* 次文字灰 */
+    --line:#EDEDF0;                          /* 细边 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(150deg,#E9E9EE,#F3F3F6);
+    color:var(--ink);
+    padding:40px 24px 60px;
+  }
+  .head{max-width:800px;margin:0 auto 6px;}
+  .head h1{font-size:24px;font-weight:700;}
+  .head p{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.7;}
+  .row{max-width:800px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .cap{font-size:13px;color:var(--ink-soft);font-weight:600;}
+
+  .phone{width:302px;height:644px;background:#09090b;border-radius:46px;padding:12px;
+    box-shadow:0 30px 60px rgba(20,20,30,.30),0 6px 14px rgba(20,20,30,.18);}
+  .screen{width:100%;height:100%;background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+    border-radius:35px;overflow:hidden;display:flex;flex-direction:column;}
+  .statusbar{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600;color:var(--ink);}
+  .sb-r{display:flex;align-items:center;gap:5px;}
+
+  .home{flex:1;padding:2px 16px 16px;display:flex;flex-direction:column;}
+
+  /* 重点模块：黑底白字（质感：渐变 + 分层阴影 + 大圆角） */
+  .clockcard{margin-top:10px;background:linear-gradient(160deg,var(--black) 0%,var(--black-2) 100%);
+    border-radius:26px;padding:24px 22px 22px;color:#fff;
+    box-shadow:0 2px 6px rgba(20,20,30,.28),0 18px 40px rgba(20,20,30,.22);}
+  .clockcard .greet{font-size:15px;color:#B8B8BD;font-weight:600;letter-spacing:.2px;}
+  .clockcard .clock{font-size:56px;font-weight:700;letter-spacing:.5px;line-height:1.0;margin-top:6px;}
+  .clockcard .date{font-size:14px;color:#B8B8BD;margin-top:8px;font-weight:500;}
+
+  /* 黑色横幅 */
+  .banner{margin-top:12px;background:var(--black);border-radius:16px;padding:13px 16px;
+    display:flex;align-items:center;gap:11px;font-size:16px;font-weight:600;color:#fff;
+    box-shadow:0 6px 16px rgba(20,20,30,.16);}
+  .banner .dot{width:8px;height:8px;border-radius:50%;background:#fff;flex:none;}
+
+  /* 你的图标条原图（横向） */
+  .strip{margin-top:12px;background:var(--card);border-radius:18px;padding:10px;
+    box-shadow:0 2px 8px rgba(20,20,30,.06);border:1px solid var(--line);}
+  .strip img{width:100%;display:block;border-radius:12px;}
+  .stripcap{margin-top:8px;font-size:12px;color:var(--ink-soft);text-align:center;}
+
+  /* 6 个独立图标卡片（质感：白卡 + 分层阴影 + 细边） */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;flex:1;align-content:start;}
+  .card{background:var(--card);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 1px 2px rgba(20,20,30,.04),0 8px 20px rgba(20,20,30,.07);border:1px solid var(--line);}
+  .card .ico{width:54px;height:54px;background-size:600% 100%;background-repeat:no-repeat;border-radius:12px;}
+  .card .lbl{font-size:19px;font-weight:700;color:var(--ink);}
+  .card.on{background:linear-gradient(160deg,var(--black),var(--black-2));border-color:transparent;
+    box-shadow:0 2px 6px rgba(20,20,30,.26),0 14px 28px rgba(20,20,30,.22);}
+  .card.on .lbl{color:#fff;}
+
+  .apps{margin-top:12px;height:62px;border-radius:20px;background:linear-gradient(160deg,var(--black),var(--black-2));color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:9px;font-size:20px;font-weight:700;
+    box-shadow:0 2px 6px rgba(20,20,30,.26),0 14px 30px rgba(20,20,30,.24);}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>安心桌面 · 主页 UI v5（质感 + 色号 + 你的图标条）</h1>
+    <p>浅灰底 #F7F7F9→#EFEFF2 · 重点黑 #1D1D1F · 白卡 #FFFFFF · 次文字 #86868B。质感用「渐变 + 分层阴影 + 大圆角 + 留白」。</p>
+  </div>
+
+  <div class="row">
+    <!-- 默认态 -->
+    <div class="stage">
+      <div class="cap">主页（你的图标条 + 默认态）</div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>14:30</span><span class="sb-r">
+          <svg width="16" height="12" viewBox="0 0 16 12"><path fill="currentColor" d="M0 2h2v8H0zM4 0h2v10H4zM8 3h2v7H8zM12 5h2v5h-2z"/></svg>
+        </span></div>
+        <div class="home">
+          <div class="clockcard">
+            <div class="greet">下午好</div>
+            <div class="clock">14:30</div>
+            <div class="date">11月30日 · 星期日</div>
+          </div>
+          <div class="banner"><span class="dot"></span>有 2 条新消息，点开看看</div>
+          <div class="strip">
+            <img src="home-icons.jpg" alt="主页图标条">
+          </div>
+          <div class="stripcap">↑ 你提供的图标条（home-icons.jpg），落地时拆成下面 6 个独立卡片</div>
+          <div class="cards">
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:0% 0;"></div><span class="lbl">打电话</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:20% 0;"></div><span class="lbl">视频通话</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:40% 0;"></div><span class="lbl">看消息</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:60% 0;"></div><span class="lbl">问 AI</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:80% 0;"></div><span class="lbl">吃药提醒</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:100% 0;"></div><span class="lbl">设置</span></div>
+          </div>
+          <div class="apps">所有软件</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 选中态 -->
+    <div class="stage">
+      <div class="cap">选中「打电话」→ 卡片变黑</div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>14:30</span><span class="sb-r">
+          <svg width="16" height="12" viewBox="0 0 16 12"><path fill="currentColor" d="M0 2h2v8H0zM4 0h2v10H4zM8 3h2v7H8zM12 5h2v5h-2z"/></svg>
+        </span></div>
+        <div class="home">
+          <div class="clockcard">
+            <div class="greet">下午好</div>
+            <div class="clock">14:30</div>
+            <div class="date">11月30日 · 星期日</div>
+          </div>
+          <div class="banner"><span class="dot"></span>有 2 条新消息，点开看看</div>
+          <div class="cards">
+            <div class="card on"><div class="ico" style="background-image:url('home-icons.jpg');background-position:0% 0;filter:brightness(0) invert(1);"></div><span class="lbl">打电话</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:20% 0;"></div><span class="lbl">视频通话</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:40% 0;"></div><span class="lbl">看消息</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:60% 0;"></div><span class="lbl">问 AI</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:80% 0;"></div><span class="lbl">吃药提醒</span></div>
+            <div class="card"><div class="ico" style="background-image:url('home-icons.jpg');background-position:100% 0;"></div><span class="lbl">设置</span></div>
+          </div>
+          <div class="apps">所有软件</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</body>
+</html>

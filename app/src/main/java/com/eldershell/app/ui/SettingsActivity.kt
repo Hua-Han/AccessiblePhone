@@ -1,75 +1,56 @@
 package com.eldershell.app.ui
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import com.eldershell.app.ai.CloudAssistantService
+import androidx.lifecycle.repeatOnLifecycle
+import com.eldershell.app.ElderShellApp
 import com.eldershell.app.databinding.ActivitySettingsBinding
 import com.eldershell.core.domain.FontScale
 import kotlinx.coroutines.launch
 
 /**
- * 设置（设计文档 P10）。
- *
- * 字号 4 档调节、无障碍开关引导、AI（腾讯混元）API Key 输入、家人首次设置入口。
+ * 设置页：字号 4 档调节。
+ * 选择后写入 DataStore 持久化，并立即更新全局字号（缓存 + 重建当前页），
+ * 其余页面下次进入时即按新字号渲染。
  */
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
-    private var fontScale = FontScale.DEFAULT
-    private lateinit var cloudService: CloudAssistantService
+    private val repo get() = ElderShellApp.app.settingsRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        cloudService = CloudAssistantService(this)
 
         binding.fontStandard.setOnClickListener { setFont(FontScale.STANDARD) }
         binding.fontLarge.setOnClickListener { setFont(FontScale.LARGE) }
         binding.fontExtraLarge.setOnClickListener { setFont(FontScale.EXTRA_LARGE) }
         binding.fontHuge.setOnClickListener { setFont(FontScale.HUGE) }
-
-        binding.saveApiKey.setOnClickListener { saveApiKey() }
+        binding.setupGuide.setOnClickListener { startActivity(Intent(this, SetupActivity::class.java)) }
         binding.settingsBack.setOnClickListener { finish() }
 
-        updateFontButtons()
-        loadApiKey()
-    }
-
-    private fun setFont(scale: FontScale) {
-        fontScale = scale
-        updateFontButtons()
-    }
-
-    private fun updateFontButtons() {
-        binding.fontStandard.isSelected = fontScale == FontScale.STANDARD
-        binding.fontLarge.isSelected = fontScale == FontScale.LARGE
-        binding.fontExtraLarge.isSelected = fontScale == FontScale.EXTRA_LARGE
-        binding.fontHuge.isSelected = fontScale == FontScale.HUGE
-    }
-
-    /** 回填已保存的 API Key（便于覆盖；为空则不回填）。 */
-    private fun loadApiKey() {
+        // 观察持久化字号，保证选中态与存储一致
         lifecycleScope.launch {
-            val key = cloudService.apiKey()
-            if (!key.isNullOrBlank()) {
-                binding.apiKeyInput.setText(key)
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                repo.fontScale.collect { updateSelection(it) }
             }
         }
     }
 
-    private fun saveApiKey() {
-        val key = binding.apiKeyInput.text?.toString()?.trim().orEmpty()
-        if (key.isEmpty()) {
-            Toast.makeText(this, "请先粘贴 API Key", Toast.LENGTH_SHORT).show()
-            return
-        }
-        lifecycleScope.launch {
-            cloudService.saveApiKey(key)
-            Toast.makeText(this@SettingsActivity, "密钥已保存（仅存本机）", Toast.LENGTH_SHORT).show()
-            binding.apiKeyInput.setText("")
-        }
+    private fun setFont(scale: FontScale) {
+        ElderShellApp.app.applicationScope.launch { repo.setFontScale(scale) }
+        updateSelection(scale)
+        ElderShellApp.app.fontScaleValue = scale.value
+        recreate()
+    }
+
+    private fun updateSelection(scale: FontScale) {
+        binding.fontStandard.isSelected = scale == FontScale.STANDARD
+        binding.fontLarge.isSelected = scale == FontScale.LARGE
+        binding.fontExtraLarge.isSelected = scale == FontScale.EXTRA_LARGE
+        binding.fontHuge.isSelected = scale == FontScale.HUGE
     }
 }

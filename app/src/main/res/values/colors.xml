@@ -3,6 +3,7 @@
     <!-- 品牌主色（深蓝，高对比） -->
     <color name="brand">#123C69</color>
     <color name="brand_dark">#0B2A4A</color>
+    <color name="brand_soft">#EAF1FB</color>
     <!-- 语义色 -->
     <color name="ok">#146C43</color>
     <color name="ok_bg">#D1E7DD</color>
@@ -16,4 +17,17 @@
     <color name="paper">#FFFFFF</color>
     <color name="paper_soft">#F5F5F2</color>
     <color name="line">#8A8A86</color>
+
+    <!-- 新首页设计（v6：黑白灰 + 彩色卡通图标） -->
+    <color name="home_bg">#F5F5F7</color>
+    <color name="black">#1D1D1F</color>
+    <color name="black_soft">#2C2C2F</color>
+    <color name="ink_soft_v2">#86868B</color>
+    <color name="line_v2">#EDEDF0</color>
+    <color name="chip_call">#E3F6EC</color>
+    <color name="chip_video">#E3EEFF</color>
+    <color name="chip_message">#FFF2DC</color>
+    <color name="chip_ai">#EEE9FF</color>
+    <color name="chip_medication">#FFE9E8</color>
+    <color name="chip_settings">#EFF1F6</color>
 </resources>

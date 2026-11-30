@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            android:gravity="center"
+            android:contentDescription="@null"
+            android:text="添加联系人" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textSize="24sp"
+            android:textColor="@color/ink"
+            android:text="姓名" />
+
+        <EditText
+            android:id="@+id/edit_name"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:textSize="26sp"
+            android:hint="例如：闺女"
+            android:inputType="text"
+            android:contentDescription="输入姓名" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="24sp"
+            android:textColor="@color/ink"
+            android:text="电话" />
+
+        <EditText
+            android:id="@+id/edit_phone"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:textSize="26sp"
+            android:hint="例如：13800138000"
+            android:inputType="phone"
+            android:contentDescription="输入电话号码" />
+
+        <Button
+            android:id="@+id/edit_emergency"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="16dp"
+            android:textSize="24sp"
+            android:textColor="@color/choice_text"
+            android:backgroundTint="@color/choice_bg"
+            android:text="普通联系人"
+            android:contentDescription="点一下设为紧急联系人" />
+
+        <Button
+            android:id="@+id/edit_save"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="20dp"
+            android:textSize="24sp"
+            android:textColor="@color/paper"
+            android:backgroundTint="@color/brand"
+            android:text="保存"
+            android:contentDescription="保存联系人" />
+
+        <Button
+            android:id="@+id/edit_back"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="8dp"
+            android:textSize="24sp"
+            android:textColor="@color/paper"
+            android:backgroundTint="@color/brand"
+            android:text="返回"
+            android:contentDescription="返回" />
+
+    </LinearLayout>
+</ScrollView>

@@ -30,8 +30,8 @@
         android:layout_height="72dp"
         android:layout_marginTop="12dp"
         android:textSize="22sp"
-        android:textColor="@color/ink"
-        android:backgroundTint="@color/paper_soft"
+        android:textColor="@color/choice_text"
+        android:backgroundTint="@color/choice_bg"
         android:text="标准"
         android:contentDescription="标准字号" />
 
@@ -41,8 +41,8 @@
         android:layout_height="72dp"
         android:layout_marginTop="8dp"
         android:textSize="24sp"
-        android:textColor="@color/ink"
-        android:backgroundTint="@color/paper_soft"
+        android:textColor="@color/choice_text"
+        android:backgroundTint="@color/choice_bg"
         android:text="大"
         android:contentDescription="大字号" />
 
@@ -52,8 +52,8 @@
         android:layout_height="72dp"
         android:layout_marginTop="8dp"
         android:textSize="28sp"
-        android:textColor="@color/ink"
-        android:backgroundTint="@color/paper_soft"
+        android:textColor="@color/choice_text"
+        android:backgroundTint="@color/choice_bg"
         android:text="特大"
         android:contentDescription="特大字号" />
 
@@ -63,56 +63,27 @@
         android:layout_height="72dp"
         android:layout_marginTop="8dp"
         android:textSize="32sp"
-        android:textColor="@color/ink"
-        android:backgroundTint="@color/paper_soft"
+        android:textColor="@color/choice_text"
+        android:backgroundTint="@color/choice_bg"
         android:text="超大"
         android:contentDescription="超大字号" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:textSize="24sp"
-        android:textColor="@color/ink"
-        android:text="AI 助手（腾讯混元）" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="20sp"
-        android:textColor="@color/ink_soft"
-        android:text="填上混元 API Key 后，AI 能听懂整句话、陪您聊天。不填也能用基础功能。" />
-
-    <EditText
-        android:id="@+id/api_key_input"
+    <Button
+        android:id="@+id/setup_guide"
         android:layout_width="match_parent"
         android:layout_height="72dp"
-        android:layout_marginTop="12dp"
-        android:inputType="textPassword"
-        android:hint="粘贴混元 API Key"
-        android:textSize="20sp"
+        android:layout_marginTop="16dp"
+        android:textSize="22sp"
         android:textColor="@color/ink"
         android:backgroundTint="@color/paper_soft"
-        android:importantForAutofill="no"
-        android:contentDescription="混元 API Key 输入框" />
-
-    <Button
-        android:id="@+id/save_api_key"
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="8dp"
-        android:textSize="22sp"
-        android:textColor="@color/paper"
-        android:backgroundTint="@color/brand"
-        android:text="保存密钥"
-        android:contentDescription="保存 API Key" />
+        android:text="服务与权限引导"
+        android:contentDescription="开启无障碍、通知监听、悬浮窗等权限" />
 
     <Button
         android:id="@+id/settings_back"
         android:layout_width="match_parent"
         android:layout_height="72dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="12dp"
         android:textSize="24sp"
         android:textColor="@color/paper"
         android:backgroundTint="@color/brand"

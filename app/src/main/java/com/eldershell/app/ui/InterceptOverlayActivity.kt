@@ -16,7 +16,7 @@ import com.eldershell.core.domain.InterceptDecision
  * - 点「是」→ 放行（onAllowed，连续 2 次加入白名单）；
  * - 30 秒超时默认按「不装」。
  */
-class InterceptOverlayActivity : AppCompatActivity() {
+class InterceptOverlayActivity : BaseActivity() {
 
     private lateinit var binding: ActivityInterceptOverlayBinding
     private var timer: CountDownTimer? = null

@@ -17,17 +17,51 @@
         android:contentDescription="@null"
         android:text="给谁打电话？" />
 
+    <Button
+        android:id="@+id/call_add"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="16dp"
+        android:textSize="24sp"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/brand"
+        android:text="添加联系人"
+        android:contentDescription="添加一个联系人" />
+
+    <Button
+        android:id="@+id/call_import"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="8dp"
+        android:textSize="22sp"
+        android:textColor="@color/ink"
+        android:backgroundTint="@color/paper_soft"
+        android:text="从系统通讯录导入"
+        android:contentDescription="从系统通讯录批量导入联系人" />
+
     <TextView
-        android:id="@+id/call_hint"
+        android:id="@+id/call_empty"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="24dp"
         android:textSize="26sp"
-        android:textColor="@color/ink"
+        android:textColor="@color/ink_soft"
+        android:gravity="center"
         android:lineSpacingExtra="8dp"
-        android:gravity="top|start"
-        android:text="点照片就能打电话。" />
+        android:text="还没有联系人。\n点上面的「添加联系人」录入家人电话。" />
+
+    <GridLayout
+        android:id="@+id/call_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp"
+        android:columnCount="2"
+        android:rowCount="3"
+        android:alignmentMode="alignMargins"
+        android:useDefaultMargins="true"
+        android:visibility="gone" />
 
     <Button
         android:id="@+id/call_back"

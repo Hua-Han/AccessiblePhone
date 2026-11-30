@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            android:gravity="center"
+            android:contentDescription="@null"
+            android:text="首次设置" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="22sp"
+            android:textColor="@color/ink_soft"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:text="请开启下面 5 项，功能才能正常使用。\n点每一项会跳到对应设置页，开完回来会自动打勾。" />
+
+        <Button
+            android:id="@+id/setup_accessibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:layout_marginTop="20dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textSize="22sp"
+            android:textColor="@color/ink"
+            android:backgroundTint="@color/paper_soft"
+            android:text="开启无障碍服务（识别广告、读屏）" />
+
+        <Button
+            android:id="@+id/setup_notification"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:layout_marginTop="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textSize="22sp"
+            android:textColor="@color/ink"
+            android:backgroundTint="@color/paper_soft"
+            android:text="开启消息朗读（通知监听）" />
+
+        <Button
+            android:id="@+id/setup_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:layout_marginTop="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textSize="22sp"
+            android:textColor="@color/ink"
+            android:backgroundTint="@color/paper_soft"
+            android:text="允许悬浮窗（拦截/来电提醒）" />
+
+        <Button
+            android:id="@+id/setup_notif_perm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:layout_marginTop="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textSize="22sp"
+            android:textColor="@color/ink"
+            android:backgroundTint="@color/paper_soft"
+            android:text="允许通知（吃药提醒）" />
+
+        <Button
+            android:id="@+id/setup_phone_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:layout_marginTop="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textSize="22sp"
+            android:textColor="@color/ink"
+            android:backgroundTint="@color/paper_soft"
+            android:text="允许读取来电状态（防诈骗提醒）" />
+
+        <Button
+            android:id="@+id/setup_done"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="20dp"
+            android:textSize="24sp"
+            android:textColor="@color/paper"
+            android:backgroundTint="@color/brand"
+            android:text="完成，进入桌面"
+            android:contentDescription="完成设置" />
+
+    </LinearLayout>
+</ScrollView>

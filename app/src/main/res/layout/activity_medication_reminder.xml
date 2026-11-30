@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/paper"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:textColor="@color/ink"
+        android:gravity="center"
+        android:contentDescription="@null"
+        android:text="该吃药了" />
+
+    <TextView
+        android:id="@+id/reminder_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        android:textColor="@color/brand"
+        android:gravity="center"
+        android:text="降压药" />
+
+    <Button
+        android:id="@+id/reminder_taken"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_marginTop="48dp"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/paper"
+        android:backgroundTint="@color/ok"
+        android:text="@string/btn_taken"
+        android:contentDescription="我吃了" />
+
+    <Button
+        android:id="@+id/reminder_snooze"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginTop="16dp"
+        android:textSize="24sp"
+        android:textColor="@color/ink"
+        android:backgroundTint="@color/paper_soft"
+        android:text="@string/btn_later"
+        android:contentDescription="10 分钟后再提醒" />
+
+</LinearLayout>

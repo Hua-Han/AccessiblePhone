@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安心桌面 · 主页 UI v3（使用你的原图标）</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(150deg,#E9EDF5,#F4F6FB);
+    color:#1B1E28;
+    padding:40px 24px 60px;
+  }
+  .head{max-width:760px;margin:0 auto 6px;}
+  .head h1{font-size:24px;font-weight:700;}
+  .head p{font-size:13px;color:#8A90A3;margin-top:6px;}
+  .row{max-width:760px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start;}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .cap{font-size:13px;color:#8A90A3;font-weight:600;}
+
+  .phone{width:300px;height:640px;background:#0b0b10;border-radius:44px;padding:11px;
+    box-shadow:0 26px 50px rgba(30,40,80,.28),0 4px 12px rgba(30,40,80,.16);}
+  .screen{width:100%;height:100%;background:#F4F6FB;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;}
+  .statusbar{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600;}
+
+  .home{flex:1;padding:6px 18px 18px;display:flex;flex-direction:column;align-items:center;}
+  .greet{font-size:15px;color:#8A90A3;font-weight:600;margin-top:2px;}
+  .clock{font-size:52px;font-weight:700;letter-spacing:.5px;line-height:1.05;margin-top:4px;}
+  .date{font-size:15px;color:#8A90A3;margin-top:6px;font-weight:500;}
+
+  .icons{margin-top:20px;width:100%;}
+  .icons img{width:100%;display:block;border-radius:16px;box-shadow:0 10px 24px rgba(30,40,80,.12);}
+
+  .hint{margin-top:12px;font-size:13px;color:#8A90A3;text-align:center;line-height:1.6;}
+
+  .apps{margin-top:auto;width:100%;height:62px;border-radius:18px;background:#2E5BFF;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:9px;font-size:21px;font-weight:700;
+    box-shadow:0 10px 22px rgba(46,91,255,.28);}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>安心桌面 · 主页 UI v3（已放入你的原图标）</h1>
+    <p>这一版直接把你的 home-icons.jpg 原图嵌进主页，图标条上方是大时钟，下方是「所有软件」。</p>
+  </div>
+
+  <div class="row">
+    <div class="stage">
+      <div class="cap">主页（你的原图标条）</div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>14:30</span><span>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path fill="currentColor" d="M0 2h2v8H0zM4 0h2v10H4zM8 3h2v7H8zM12 5h2v5h-2z"/></svg>
+        </span></div>
+        <div class="home">
+          <div class="greet">下午好</div>
+          <div class="clock">14:30</div>
+          <div class="date">11月30日 · 星期日</div>
+          <div class="icons">
+            <img src="home-icons.jpg" alt="主页图标：打电话、视频通话、看消息、问AI、吃药提醒、设置">
+          </div>
+          <div class="hint">↑ 你提供的图标条（home-icons.jpg）<br>实际落地时每个图标拆成独立可点击卡片</div>
+          <div class="apps">所有软件</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</body>
+</html>

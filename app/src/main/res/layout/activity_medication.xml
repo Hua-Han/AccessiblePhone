@@ -44,6 +44,23 @@
             android:layout_marginTop="16dp"
             android:textSize="24sp"
             android:textColor="@color/ink"
+            android:text="剂量（可不填）" />
+
+        <EditText
+            android:id="@+id/med_dose"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:textSize="26sp"
+            android:hint="例如：1 片"
+            android:inputType="text"
+            android:contentDescription="输入剂量，可不填" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="24sp"
+            android:textColor="@color/ink"
             android:text="吃药时间（可多选）" />
 
         <LinearLayout
@@ -57,8 +74,8 @@
                 android:layout_height="72dp"
                 android:layout_weight="1"
                 android:textSize="22sp"
-                android:textColor="@color/paper"
-                android:backgroundTint="@color/brand"
+                android:textColor="@color/choice_text"
+                android:backgroundTint="@color/choice_bg"
                 android:text="早上" />
 
             <Button
@@ -68,8 +85,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:textSize="22sp"
-                android:textColor="@color/paper"
-                android:backgroundTint="@color/brand"
+                android:textColor="@color/choice_text"
+                android:backgroundTint="@color/choice_bg"
                 android:text="中午" />
 
             <Button
@@ -79,8 +96,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:textSize="22sp"
-                android:textColor="@color/paper"
-                android:backgroundTint="@color/brand"
+                android:textColor="@color/choice_text"
+                android:backgroundTint="@color/choice_bg"
                 android:text="晚上" />
 
             <Button
@@ -90,16 +107,27 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:textSize="22sp"
-                android:textColor="@color/paper"
-                android:backgroundTint="@color/brand"
+                android:textColor="@color/choice_text"
+                android:backgroundTint="@color/choice_bg"
                 android:text="睡前" />
         </LinearLayout>
+
+        <Button
+            android:id="@+id/med_save"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="20dp"
+            android:textSize="24sp"
+            android:textColor="@color/paper"
+            android:backgroundTint="@color/brand"
+            android:text="保存提醒"
+            android:contentDescription="保存吃药提醒" />
 
         <Button
             android:id="@+id/med_back"
             android:layout_width="match_parent"
             android:layout_height="72dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="8dp"
             android:textSize="24sp"
             android:textColor="@color/paper"
             android:backgroundTint="@color/brand"

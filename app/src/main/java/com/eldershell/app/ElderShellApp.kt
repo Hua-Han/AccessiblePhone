@@ -2,9 +2,20 @@ package com.eldershell.app
 
 import android.app.Application
 import android.content.Context
+import com.eldershell.app.data.ContactRepository
+import com.eldershell.app.data.MedicationRepository
+import com.eldershell.app.data.MessageRepository
+import com.eldershell.app.data.SettingsRepository
+import com.eldershell.app.tts.SpeechManager
+import com.eldershell.core.domain.FontScale
 import com.eldershell.core.domain.InterceptEngine
 import com.eldershell.core.domain.OverlayDispatcher
 import com.eldershell.core.domain.SpeechQueue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 
 /**
  * 应用级单例容器：持有跨页面共享的领域对象。
@@ -17,7 +28,18 @@ class ElderShellApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        // 启动时同步读取一次字号，供 BaseActivity 在 attachBaseContext 阶段使用
+        fontScaleValue = runCatching {
+            runBlocking { settingsRepository.fontScale.first().value }
+        }.getOrDefault(FontScale.DEFAULT.value)
     }
+
+    /** 应用级协程作用域（IO），用于不随页面销毁的持久化写操作。 */
+    val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** 全局字号档位缓存（BaseActivity 在 attachBaseContext 同步读取）。 */
+    @Volatile
+    var fontScaleValue: Float = FontScale.DEFAULT.value
 
     /** 全局拦截引擎（单例）。 */
     val interceptEngine: InterceptEngine by lazy {
@@ -29,6 +51,21 @@ class ElderShellApp : Application() {
 
     /** 全局语音队列（单一队列、按优先级）。 */
     val speechQueue: SpeechQueue by lazy { SpeechQueue() }
+
+    /** 设置仓库（DataStore）。 */
+    val settingsRepository: SettingsRepository by lazy { SettingsRepository(this) }
+
+    /** 联系人仓库（DataStore + JSON）。 */
+    val contactRepository: ContactRepository by lazy { ContactRepository(this) }
+
+    /** 用药提醒仓库（DataStore + JSON）。 */
+    val medicationRepository: MedicationRepository by lazy { MedicationRepository(this) }
+
+    /** 消息仓库（DataStore + JSON）。 */
+    val messageRepository: MessageRepository by lazy { MessageRepository(this) }
+
+    /** 统一语音播报（TTS）。 */
+    val speechManager: SpeechManager by lazy { SpeechManager(this) }
 
     companion object {
         lateinit var instance: ElderShellApp
