@@ -371,3 +371,10 @@ local.properties
 *.iml
 .cxx/
 captures/
+
+# 项目根目录图片（参考图/截图，不提交）
+/*.jpg
+/*.jpeg
+/*.png
+/*.gif
+/*.webp
