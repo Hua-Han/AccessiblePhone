@@ -27,19 +27,38 @@
         android:textColor="@color/ink"
         android:gravity="center"
         android:lineSpacingExtra="8dp"
-        android:text="按住下面的按钮说话，\n想问什么都行。" />
+        android:text="在下面输入想问的问题，\n点「问一问」就会回答。" />
 
-    <!-- 大按钮：按住说话 -->
-    <Button
-        android:id="@+id/ai_talk_button"
+    <!-- 文字输入框 -->
+    <EditText
+        android:id="@+id/ai_input"
         android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:layout_marginTop="16dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:gravity="top"
+        android:textSize="22sp"
+        android:textColor="@color/ink"
+        android:textColorHint="@color/ink_soft"
+        android:background="@color/paper_soft"
+        android:hint="例如：明天天气怎么样"
+        android:inputType="text"
+        android:maxLines="3"
+        android:contentDescription="输入想问的问题" />
+
+    <Button
+        android:id="@+id/ai_ask"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_marginTop="16dp"
         android:textSize="30sp"
         android:textStyle="bold"
         android:textColor="@color/paper"
         android:backgroundTint="@color/brand"
-        android:text="按住说话"
-        android:contentDescription="按住说话，松开就结束。想问什么都可以说。" />
+        android:text="问一问"
+        android:contentDescription="发送问题问 AI" />
 
     <Button
         android:id="@+id/ai_back"

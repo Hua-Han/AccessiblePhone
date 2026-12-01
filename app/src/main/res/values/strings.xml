@@ -20,6 +20,11 @@
     <string name="btn_taken">我吃了</string>
     <string name="btn_later">10 分钟后再提醒</string>
 
+    <!-- 消息页 -->
+    <string name="msg_delete">删除</string>
+    <string name="msg_delete_read">删除已读消息</string>
+    <string name="setup_home">设为默认桌面（按 Home 键回到本应用）</string>
+
     <!-- 设置页 -->
     <string name="settings_ai_title">AI 语音助手（选填）</string>
     <string name="settings_ai_key">填写混元 API Key</string>

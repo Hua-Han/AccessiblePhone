@@ -29,7 +29,7 @@
             android:textColor="@color/ink_soft"
             android:gravity="center"
             android:lineSpacingExtra="4dp"
-            android:text="请开启下面 5 项，功能才能正常使用。\n点每一项会跳到对应设置页，开完回来会自动打勾。" />
+            android:text="请开启下面 6 项，功能才能正常使用。\n点每一项会跳到对应设置页，开完回来会自动打勾。" />
 
         <Button
             android:id="@+id/setup_accessibility"
@@ -100,6 +100,20 @@
             android:textColor="@color/ink"
             android:backgroundTint="@color/paper_soft"
             android:text="允许读取来电状态（防诈骗提醒）" />
+
+        <Button
+            android:id="@+id/setup_home"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:layout_marginTop="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="start|center_vertical"
+            android:textSize="22sp"
+            android:textColor="@color/ink"
+            android:backgroundTint="@color/paper_soft"
+            android:text="@string/setup_home" />
 
         <Button
             android:id="@+id/setup_done"

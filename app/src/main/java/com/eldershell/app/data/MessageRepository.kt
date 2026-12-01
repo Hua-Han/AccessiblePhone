@@ -37,6 +37,24 @@ class MessageRepository(private val context: Context) {
         context.elderDataStore.edit { prefs -> prefs[KEY_MSGS] = encodeList(emptyList()) }
     }
 
+    suspend fun delete(id: Long) {
+        context.elderDataStore.edit { prefs ->
+            prefs[KEY_MSGS] = encodeList(decodeList(prefs[KEY_MSGS]).filterNot { it.id == id })
+        }
+    }
+
+    suspend fun deleteRead() {
+        context.elderDataStore.edit { prefs ->
+            prefs[KEY_MSGS] = encodeList(decodeList(prefs[KEY_MSGS]).filterNot { it.read })
+        }
+    }
+
+    suspend fun markAllRead() {
+        context.elderDataStore.edit { prefs ->
+            prefs[KEY_MSGS] = encodeList(decodeList(prefs[KEY_MSGS]).map { if (it.read) it else it.copy(read = true) })
+        }
+    }
+
     companion object {
         private val KEY_MSGS = stringPreferencesKey("messages")
 

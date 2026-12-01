@@ -36,6 +36,17 @@
         android:clipToPadding="false" />
 
     <Button
+        android:id="@+id/message_delete_read"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="12dp"
+        android:textSize="24sp"
+        android:textColor="@color/ink"
+        android:backgroundTint="@color/paper_soft"
+        android:text="@string/msg_delete_read"
+        android:contentDescription="删除所有已读消息" />
+
+    <Button
         android:id="@+id/message_back"
         android:layout_width="match_parent"
         android:layout_height="72dp"

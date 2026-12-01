@@ -9,8 +9,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.eldershell.app.R
 import com.eldershell.core.domain.MessageEntry
 
-class MessageAdapter(private val onSpeak: (MessageEntry) -> Unit) :
-    RecyclerView.Adapter<MessageAdapter.VH>() {
+class MessageAdapter(
+    private val onSpeak: (MessageEntry) -> Unit,
+    private val onDelete: (MessageEntry) -> Unit,
+) : RecyclerView.Adapter<MessageAdapter.VH>() {
 
     private val items = mutableListOf<MessageEntry>()
 
@@ -24,6 +26,7 @@ class MessageAdapter(private val onSpeak: (MessageEntry) -> Unit) :
         val sender: TextView = view.findViewById(R.id.msg_sender)
         val text: TextView = view.findViewById(R.id.msg_text)
         val speak: Button = view.findViewById(R.id.msg_speak)
+        val delete: Button = view.findViewById(R.id.msg_delete)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH =
@@ -34,6 +37,7 @@ class MessageAdapter(private val onSpeak: (MessageEntry) -> Unit) :
         holder.sender.text = m.sender.ifBlank { "消息" }
         holder.text.text = if (m.hasContent) m.text ?: "" else "有一条新消息"
         holder.speak.setOnClickListener { onSpeak(m) }
+        holder.delete.setOnClickListener { onDelete(m) }
     }
 
     override fun getItemCount(): Int = items.size
