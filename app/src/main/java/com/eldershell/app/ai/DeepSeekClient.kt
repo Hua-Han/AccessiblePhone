@@ -14,14 +14,14 @@ import java.nio.charset.StandardCharsets
  *
  * 接入点：https://api.deepseek.com/v1/chat/completions
  * 鉴权：Authorization: Bearer <API Key>（sk- 开头）
- * 模型：默认 deepseek-chat（DeepSeek-V3，响应快、性价比高，适合长辈助手这种短对话）。
+ * 模型：默认 deepseek-flash（DeepSeek-V4.1-Flash）。
  *
  * 只用 JDK 的 HttpURLConnection，不引入第三方网络库，减小体积、降低依赖风险。
  */
 class DeepSeekClient(
     private val apiKey: String,
     private val baseUrl: String = "https://api.deepseek.com/v1/chat/completions",
-    private val model: String = "deepseek-chat",
+    private val model: String = "deepseek-flash",
     /** 供测试注入的 HTTP 执行器；生产环境为 null 走真实网络。 */
     private val httpExecutor: ((String, String, String) -> String)? = null,
 ) : CloudAssistantClient {

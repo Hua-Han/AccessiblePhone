@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安心桌面 · 主页 UI v7（退出图标右上角 + 应用竖排列表）</title>
+<style>
+  :root{
+    --bg-top:#F7F7F9; --bg-bottom:#EFEFF2;
+    --card:#FFFFFF;
+    --ink:#1D1D1F;
+    --ink-soft:#86868B;
+    --line:#EDEDF0;
+    --black:#1D1D1F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(150deg,#E9E9EE,#F3F3F6);
+    color:var(--ink);padding:40px 24px 60px;
+  }
+  .head{max-width:460px;margin:0 auto 6px;}
+  .head h1{font-size:22px;font-weight:700;}
+  .head p{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.7;}
+  .row{max-width:460px;margin:24px auto 0;display:flex;justify-content:center;}
+
+  .phone{width:306px;height:648px;background:#09090b;border-radius:46px;padding:12px;
+    box-shadow:0 30px 60px rgba(20,20,30,.30),0 6px 14px rgba(20,20,30,.18);}
+  .screen{width:100%;height:100%;background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+    border-radius:35px;overflow:hidden;display:flex;flex-direction:column;}
+  .statusbar{height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600;color:var(--ink);}
+
+  /* 可滚动主体 */
+  .scroll{flex:1;overflow-y:auto;padding:0 16px 24px;scrollbar-width:none;}
+  .scroll::-webkit-scrollbar{display:none;}
+
+  /* 顶部条：右侧退出图标 */
+  .topbar{position:relative;margin-top:2px;height:34px;}
+  .exit{position:absolute;right:2px;top:0;width:34px;height:34px;border-radius:50%;
+    background:rgba(29,29,31,.06);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);}
+  .exit svg{width:20px;height:20px;}
+
+  /* 顶部时钟 */
+  .top{margin-top:2px;text-align:center;}
+  .top .greet{font-size:15px;color:var(--ink-soft);font-weight:600;}
+  .top .clock{font-size:52px;font-weight:700;letter-spacing:.5px;line-height:1.05;margin-top:4px;}
+  .top .date{font-size:14px;color:var(--ink-soft);margin-top:6px;font-weight:500;}
+
+  /* 6 个卡通图标卡片 */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+  .card{background:var(--card);border-radius:24px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+    box-shadow:0 1px 2px rgba(20,20,30,.04),0 10px 24px rgba(20,20,30,.07);border:1px solid var(--line);}
+  .chip{width:62px;height:62px;border-radius:20px;display:flex;align-items:center;justify-content:center;}
+  .chip svg{width:34px;height:34px;}
+  .card .lbl{font-size:20px;font-weight:700;color:var(--ink);}
+
+  /* 应用区标题 */
+  .app-head{margin-top:26px;font-size:14px;font-weight:600;color:var(--ink-soft);padding-left:4px;}
+
+  /* 应用竖排列表 */
+  .applist{margin-top:8px;display:flex;flex-direction:column;}
+  .app{display:flex;align-items:center;gap:16px;padding:13px 10px;border-bottom:1px solid var(--line);}
+  .app:last-child{border-bottom:none;}
+  .app .ic{width:56px;height:56px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:26px;font-weight:700;box-shadow:0 6px 14px rgba(20,20,30,.14);}
+  .app .nm{font-size:21px;font-weight:600;color:var(--ink);}
+  .app .chev{margin-left:auto;color:var(--ink-soft);}
+  .app .chev svg{width:18px;height:18px;}
+
+  .hint{margin-top:20px;font-size:12px;color:var(--ink-soft);text-align:center;}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>安心桌面 · 主页 UI v7（退出图标右上角 + 应用竖排列表）</h1>
+    <p>① 右上角纯图标退出（无文字，长按弹确认框）；② 去掉「所有软件」按钮，首页整体下滑，应用以竖排大图标逐个列出。</p>
+  </div>
+
+  <div class="row">
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>14:30</span><span>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path fill="currentColor" d="M0 2h2v8H0zM4 0h2v10H4zM8 3h2v7H8zM12 5h2v5h-2z"/></svg>
+      </span></div>
+
+      <div class="scroll">
+        <!-- 右上角退出图标 -->
+        <div class="topbar">
+          <div class="exit" title="长按退出桌面">
+            <svg viewBox="0 0 24 24"><path d="M12 3v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 5.5a8 8 0 1 0 9 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+          </div>
+        </div>
+
+        <div class="top">
+          <div class="greet">下午好</div>
+          <div class="clock">14:30</div>
+          <div class="date">11月30日 · 星期日</div>
+        </div>
+
+        <div class="cards">
+          <div class="card"><div class="chip" style="background:#E3F6EC;color:#17B26A;">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+          </div><span class="lbl">打电话</span></div>
+
+          <div class="card"><div class="chip" style="background:#E3EEFF;color:#2E5BFF;">
+            <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" fill="currentColor"/></svg>
+          </div><span class="lbl">视频通话</span></div>
+
+          <div class="card"><div class="chip" style="background:#FFF2DC;color:#E8A23B;">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="currentColor"/><circle cx="8" cy="10" r="1.6" fill="#fff"/><circle cx="12" cy="10" r="1.6" fill="#fff"/><circle cx="16" cy="10" r="1.6" fill="#fff"/></svg>
+          </div><span class="lbl">看消息</span></div>
+
+          <div class="card"><div class="chip" style="background:#EEE9FF;color:#7A5CFF;">
+            <svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11c0 4 3 6.5 7 6.5s7-2.5 7-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 17.5V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="7" y="20.4" width="10" height="1.8" rx="0.9" fill="currentColor"/></svg>
+          </div><span class="lbl">问 AI</span></div>
+
+          <div class="card"><div class="chip" style="background:#FFE9E8;color:#E5484D;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5" fill="currentColor"/><circle cx="9.2" cy="12.4" r="1.2" fill="#fff"/><circle cx="14.8" cy="12.4" r="1.2" fill="#fff"/><path d="M10.2 15 Q12 16.1 13.8 15" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </div><span class="lbl">吃药提醒</span></div>
+
+          <div class="card"><div class="chip" style="background:#EFF1F6;color:#5A6072;">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6" fill="currentColor"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+          </div><span class="lbl">设置</span></div>
+        </div>
+
+        <!-- 应用竖排列表（下滑显示） -->
+        <div class="app-head">全部应用</div>
+        <div class="applist">
+          <div class="app"><div class="ic" style="background:#07C160;">微</div><span class="nm">微信</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#1B1B1F;">抖</div><span class="nm">抖音</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#1677FF;">支</div><span class="nm">支付宝</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#3B82F6;">相</div><span class="nm">相机</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#F59E0B;">图</div><span class="nm">相册</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#10B981;">话</div><span class="nm">电话</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#8B5CF6;">短</div><span class="nm">短信</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#6366F1;">浏</div><span class="nm">浏览器</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#EF4444;">历</div><span class="nm">日历</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="app"><div class="ic" style="background:#0EA5E9;">天</div><span class="nm">天气</span>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
+
+        <div class="hint">· 继续下滑可显示全部应用 ·</div>
+      </div>
+    </div></div>
+  </div>
+</body>
+</html>

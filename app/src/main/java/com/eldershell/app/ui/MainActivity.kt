@@ -24,7 +24,8 @@ import java.util.Locale
 
 /**
  * 替换式桌面（Launcher）：开机默认桌面。
- * 首页：问候 + 大时钟 + 日期，2×3 彩色卡通图标卡片，底部「所有软件」。
+ * 首页：右上角退出图标 + 问候 + 大时钟 + 日期，2×3 彩色卡通图标卡片，
+ * 下方下滑竖排列出全部应用（真实图标）。
  * 所有卡片都有 contentDescription，支持 TalkBack 读屏。
  */
 class MainActivity : BaseActivity() {
@@ -56,8 +57,8 @@ class MainActivity : BaseActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         buildCards()
+        buildAppList()
         updateClock()
-        binding.homeAllApps.setOnClickListener { openAllApps() }
         binding.homeExit.setOnClickListener {
             Toast.makeText(this, "请长按退出按钮才能退出桌面", Toast.LENGTH_SHORT).show()
         }
@@ -102,8 +103,32 @@ class MainActivity : BaseActivity() {
         startActivity(intent)
     }
 
-    private fun openAllApps() {
-        startActivity(Intent(this, AllAppsActivity::class.java))
+    /** 加载本机可启动的应用（排除自己），按名称排序。 */
+    private fun loadApps(): List<AppInfo> {
+        val pm = packageManager
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val seen = mutableSetOf<String>()
+        return pm.queryIntentActivities(intent, 0).mapNotNull { ri ->
+            val pkg = ri.activityInfo.packageName
+            if (pkg == packageName || !seen.add(pkg)) null
+            else AppInfo(pkg, ri.loadLabel(pm).toString(), ri.loadIcon(pm))
+        }.sortedBy { it.label }
+    }
+
+    /** 在首页下方竖排列出所有应用（真实图标）。 */
+    private fun buildAppList() {
+        val list = binding.homeAppList
+        list.removeAllViews()
+        loadApps().forEach { app ->
+            val row = LayoutInflater.from(this).inflate(R.layout.item_app_row, list, false)
+            row.findViewById<ImageView>(R.id.app_icon).setImageDrawable(app.icon)
+            row.findViewById<TextView>(R.id.app_label).text = app.label
+            row.contentDescription = app.label
+            row.setOnClickListener {
+                packageManager.getLaunchIntentForPackage(app.pkg)?.let { startActivity(it) }
+            }
+            list.addView(row)
+        }
     }
 
     /** 长按退出：先弹确认框，防止误触退出。 */
