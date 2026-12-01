@@ -1,6 +1,7 @@
 package com.eldershell.app
 
 import com.eldershell.app.ai.DeepSeekClient
+import com.eldershell.core.domain.ChatTurn
 import com.eldershell.core.domain.CloudAssistantException
 import com.eldershell.core.domain.IntentType
 import org.json.JSONObject
@@ -109,5 +110,43 @@ class DeepSeekClientTest {
         assertTrue(capturedBody.contains("deepseek-flash"))
         assertTrue(capturedBody.contains("system"))
         assertTrue(capturedBody.contains("帮我给闺女打电话"))
+    }
+
+    @Test
+    fun `多轮历史会连同当前问题一起发给模型`() {
+        var capturedBody = ""
+        DeepSeekClient(
+            apiKey = "test-key",
+            httpExecutor = { _, _, body ->
+                capturedBody = body
+                openAiResponse("""{"intent":"answer","action":"","target":"","time":"","medication":"","search":"","answer":"一天一次"}""")
+            },
+        ).understand(
+            listOf(ChatTurn("我血压高", "那盐要少吃。")),
+            "那吃什么药",
+        )
+
+        // 上文里的问答都要在，且 assistant 角色只出现在历史里
+        assertTrue("上文提问丢了", capturedBody.contains("我血压高"))
+        assertTrue("上文回答丢了", capturedBody.contains("那盐要少吃。"))
+        assertTrue("缺少 assistant 角色", capturedBody.contains("assistant"))
+        // 当前这句要用「接着说」的措辞，提醒模型这是延续
+        assertTrue(capturedBody.contains("那吃什么药"))
+        assertTrue(capturedBody.contains("接着说"))
+    }
+
+    @Test
+    fun `没有历史时不带接着说措辞`() {
+        var capturedBody = ""
+        DeepSeekClient(
+            apiKey = "test-key",
+            httpExecutor = { _, _, body ->
+                capturedBody = body
+                openAiResponse("""{"intent":"answer","action":"","target":"","time":"","medication":"","search":"","answer":"好的"}""")
+            },
+        ).understand("今天天气怎么样")
+
+        assertTrue(capturedBody.contains("长辈说："))
+        assertTrue(!capturedBody.contains("接着说"))
     }
 }

@@ -7,6 +7,7 @@ import com.eldershell.app.data.MedicationRepository
 import com.eldershell.app.data.MessageRepository
 import com.eldershell.app.data.SettingsRepository
 import com.eldershell.app.tts.SpeechManager
+import com.eldershell.core.domain.Conversation
 import com.eldershell.core.domain.FontScale
 import com.eldershell.core.domain.InterceptEngine
 import com.eldershell.core.domain.OverlayDispatcher
@@ -66,6 +67,15 @@ class ElderShellApp : Application() {
 
     /** 统一语音播报（TTS）。 */
     val speechManager: SpeechManager by lazy { SpeechManager(this) }
+
+    /**
+     * AI 助手的会话上下文（内存态，进程结束即清空）。
+     *
+     * 放在应用级而不是 Activity 级：长辈从首页进「问 AI」、回桌面、再进来，
+     * 都应该还接着刚才的话说，而不是从零开始。
+     * 刻意不落盘——这些是身体、家里的事，没有留到下次启动的必要。
+     */
+    val chatSession: Conversation by lazy { Conversation() }
 
     companion object {
         lateinit var instance: ElderShellApp

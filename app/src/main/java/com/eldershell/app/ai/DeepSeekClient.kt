@@ -1,5 +1,6 @@
 package com.eldershell.app.ai
 
+import com.eldershell.core.domain.ChatTurn
 import com.eldershell.core.domain.CloudAssistantClient
 import com.eldershell.core.domain.CloudAssistantException
 import com.eldershell.core.domain.CloudIntentResult
@@ -26,8 +27,8 @@ class DeepSeekClient(
     private val httpExecutor: ((String, String, String) -> String)? = null,
 ) : CloudAssistantClient {
 
-    override fun understand(text: String): CloudIntentResult {
-        val body = buildRequestBody(text)
+    override fun understand(history: List<ChatTurn>, text: String): CloudIntentResult {
+        val body = buildRequestBody(history, text)
         val raw = if (httpExecutor != null) {
             httpExecutor.invoke(baseUrl, apiKey, body)
         } else {
@@ -36,20 +37,40 @@ class DeepSeekClient(
         return parseResponse(raw)
     }
 
-    /** 构造发给 DeepSeek 的请求体（OpenAI chat.completions 格式）。 */
-    private fun buildRequestBody(text: String): String {
+    /**
+     * 构造发给 DeepSeek 的请求体（OpenAI chat.completions 格式）。
+     *
+     * 消息顺序：system → 历史里交替的 user/assistant → 本次 user。
+     * 历史里的 assistant 存的是当时给长辈看的那段话（不是 JSON 外壳），
+     * 这样模型读到的是一段自然的聊天记录，而不是一堆结构化噪音。
+     */
+    private fun buildRequestBody(history: List<ChatTurn>, text: String): String {
+        val messages = org.json.JSONArray()
+
+        messages.put(JSONObject().apply {
+            put("role", "system")
+            put("content", DeepSeekPromptBuilder.SYSTEM_PROMPT)
+        })
+
+        history.forEach { turn ->
+            messages.put(JSONObject().apply {
+                put("role", "user")
+                put("content", turn.userText)
+            })
+            messages.put(JSONObject().apply {
+                put("role", "assistant")
+                put("content", turn.assistantText)
+            })
+        }
+
+        messages.put(JSONObject().apply {
+            put("role", "user")
+            put("content", DeepSeekPromptBuilder.userPrompt(text, hasHistory = history.isNotEmpty()))
+        })
+
         val req = JSONObject().apply {
             put("model", model)
-            put("messages", org.json.JSONArray().apply {
-                put(JSONObject().apply {
-                    put("role", "system")
-                    put("content", DeepSeekPromptBuilder.SYSTEM_PROMPT)
-                })
-                put(JSONObject().apply {
-                    put("role", "user")
-                    put("content", DeepSeekPromptBuilder.userPrompt(text))
-                })
-            })
+            put("messages", messages)
             // 意图分类靠 prompt 约束即可；温度稍高一点，口语回答才不会干巴。
             put("temperature", 0.5)
             // 允许长回答：长辈问「血压高怎么办」这类，答案要能讲透，不能被截断。

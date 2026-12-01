@@ -9,15 +9,37 @@
     android:paddingTop="14dp"
     android:paddingBottom="14dp">
 
-    <TextView
+    <!-- 标题行：标题居中，「重新开始」靠右（只在有对话时出现） -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/ink"
-        android:gravity="center"
-        android:contentDescription="@null"
-        android:text="问 AI" />
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            android:gravity="center"
+            android:contentDescription="@null"
+            android:text="问 AI" />
+
+        <TextView
+            android:id="@+id/ai_reset"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:textSize="18sp"
+            android:textColor="@color/brand"
+            android:text="重新开始"
+            android:visibility="invisible"
+            android:contentDescription="清空这次对话，重新开始问" />
+
+    </FrameLayout>
 
     <!--
       回答区：卡片 + 可上下滑动。
@@ -58,7 +80,7 @@
                 android:gravity="start|top"
                 android:lineSpacingExtra="10dp"
                 android:textIsSelectable="true"
-                android:text="在下面输入想问的事，\n点「问一问」就会回答。" />
+                android:text="在下面输入想问的事，\n点「问一问」就会回答。\n\n问过的话会一直留着，接着问就行。" />
         </ScrollView>
     </FrameLayout>
 

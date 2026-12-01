@@ -1,11 +1,21 @@
 package com.eldershell.app.ui
 
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.text.style.StyleSpan
 import android.view.View
 import android.widget.ScrollView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.eldershell.app.ElderShellApp
+import com.eldershell.app.R
 import com.eldershell.app.ai.CloudAssistantService
 import com.eldershell.app.databinding.ActivityAssistantBinding
 import com.eldershell.core.domain.AssistantAction
@@ -18,12 +28,16 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * AI 助手（文字输入）：
- * 1. 本地即时回答：只处理「纯问时间 / 纯问日期 / 打招呼」这类不需要联网的问题；
- * 2. 其余全部交给云端 DeepSeek，覆盖长辈生活里的大部分疑问；
- * 3. 本机动作直接打开对应页面执行，而不是只复述。
+ * AI 助手（文字输入）。
  *
- * 注意：本地快速回答必须「精确匹配」。
+ * 这一版的核心变化：**保留上下文**。
+ * 长辈说话习惯接着上一句问（「我血压高」「那要吃什么药」「一天吃几次」），
+ * 所以这里做三件事：
+ * 1. 每轮问答都写进 [ElderShellApp.chatSession]，下次提问时把上文一起发给模型；
+ * 2. 界面上不再覆盖上一条，而是留着完整对话记录，能往回翻；
+ * 3. 换话题时点「重新开始」把记录清掉，重新算第一次说话。
+ *
+ * 另外，本地快速回答必须精确匹配：
  * 以前用 `contains("时间")`，长辈问「降压药什么时间吃」会被答成「现在是 15:20」，
  * 把真正该由模型回答的问题挡掉了。
  */
@@ -32,6 +46,18 @@ class AssistantActivity : BaseActivity() {
     private lateinit var binding: ActivityAssistantBinding
     private val cloud by lazy { CloudAssistantService(this) }
 
+    /** 会话上下文放在 Application 上，退出页面再进来还接得上。 */
+    private val session by lazy { ElderShellApp.app.chatSession }
+
+    /** 等模型时在记录末尾临时挂一行「正在想」，不写进 session。 */
+    private var pendingNote: String? = null
+
+    /** 渲染完成后要滚到的字符位置；-1 表示不滚。 */
+    private var pendingScrollOffset = -1
+
+    private val colorInkSoft by lazy { ContextCompat.getColor(this, R.color.ink_soft) }
+    private val colorBrand by lazy { ContextCompat.getColor(this, R.color.brand) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAssistantBinding.inflate(layoutInflater)
@@ -39,22 +65,26 @@ class AssistantActivity : BaseActivity() {
 
         binding.aiAsk.setOnClickListener { ask() }
         binding.aiBack.setOnClickListener { finish() }
+        binding.aiReset.setOnClickListener { confirmReset() }
 
         // 回答文字排完版就重算一次「要不要显示滑动提示」。
         // 提示条固定占位，切换显隐不会反过来影响文字排版，不会死循环。
         binding.aiStatus.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            applyPendingScroll()
             updateScrollHint()
         }
-        // 滑到底了就把提示收起来，免得「能看全文」跟眼前的结尾自相矛盾。
         binding.aiScroll.setOnScrollChangeListener { _, _, _, _, _ ->
             updateScrollHint()
         }
+
+        // 页面被重建（旋屏、回收后再进）也把刚才的对话恢复出来。
+        renderTranscript(scrollToNewest = true)
     }
 
     private fun ask() {
         val text = binding.aiInput.text?.toString()?.trim().orEmpty()
         if (text.isEmpty()) {
-            render("请先说一下您想问什么。", speak = false)
+            Toast.makeText(this, "请先说一下您想问什么。", Toast.LENGTH_SHORT).show()
             return
         }
         binding.aiInput.text?.clear()
@@ -65,15 +95,18 @@ class AssistantActivity : BaseActivity() {
         // 1. 本地即时回答（不依赖联网/云端）
         val quick = localQuickAnswer(text)
         if (quick != null) {
-            render(quick)
+            appendTurn(text, quick, speak = true)
             return
         }
 
-        // 2. 云端
-        render("正在想……", speak = false)
+        // 2. 云端：带上刚才那几轮，模型才知道「它」指的是什么
+        pendingNote = "正在想……"
+        renderTranscript(scrollToNewest = true)
         lifecycleScope.launch {
             val hasKey = cloud.hasApiKey()
-            val action = cloud.understand(text)
+            val action = cloud.understand(text, session.history())
+            pendingNote = null
+
             if (action == null) {
                 val err = cloud.lastError
                 val msg = when {
@@ -81,13 +114,20 @@ class AssistantActivity : BaseActivity() {
                     err != null -> "AI 服务出了点问题：$err"
                     else -> "这句话我没听明白。您可以说得再具体一点，比如「降压药一天吃几次」。"
                 }
-                render(msg)
+                appendTurn(text, msg, speak = true)
                 return@launch
             }
+
             when (action.type) {
-                IntentType.ANSWER -> render(action.answerText ?: "好的")
-                IntentType.LOCAL_ACTION -> executeLocalAction(action)
+                IntentType.ANSWER -> appendTurn(text, action.answerText ?: "好的", speak = true)
+
+                IntentType.LOCAL_ACTION -> {
+                    appendTurn(text, actionNote(action), speak = false)
+                    executeLocalAction(action)
+                }
+
                 IntentType.OUTGOING_ACTION -> {
+                    appendTurn(text, "好，这就带您去联系人页面。", speak = false)
                     val video = action.action.contains("视频")
                     startActivity(
                         Intent(this@AssistantActivity, CallActivity::class.java).putExtra("video", video)
@@ -96,6 +136,168 @@ class AssistantActivity : BaseActivity() {
             }
         }
     }
+
+    // ---------------------------------------------------------------- 记录与渲染
+
+    /** 记一轮问答，重绘记录，并只朗读这次新回答（不重念全部）。 */
+    private fun appendTurn(userText: String, answerText: String, speak: Boolean) {
+        session.append(userText, answerText)
+        renderTranscript(scrollToNewest = true)
+        if (speak) {
+            ElderShellApp.app.speechManager.enqueue(answerText, SpeechPriority.AI_ANSWER)
+        }
+    }
+
+    /**
+     * 把整段会话铺进回答区。
+     *
+     * 排版：提问用较小灰字（免得反客为主），回答用 26sp 正文色，
+     * 每轮之间空一行，长对话靠滚动条往回翻。
+     */
+    private fun renderTranscript(scrollToNewest: Boolean = false) {
+        val turns = session.history()
+        binding.aiReset.visibility = if (turns.isEmpty()) View.INVISIBLE else View.VISIBLE
+
+        if (turns.isEmpty() && pendingNote == null) {
+            binding.aiStatus.text = PLACEHOLDER
+            pendingScrollOffset = -1
+            binding.aiScrollHint.visibility = View.INVISIBLE
+            binding.aiScroll.post { binding.aiScroll.scrollTo(0, 0) }
+            return
+        }
+
+        val sb = SpannableStringBuilder()
+        var newestTurnStart = 0
+
+        turns.forEachIndexed { index, turn ->
+            // 只在轮与轮之间空行，末尾不留空行，否则滚到底会剩一大段白
+            if (index > 0) sb.append("\n\n")
+            newestTurnStart = sb.length
+
+            appendSmall(sb, "您问：", colorInkSoft, bold = false)
+            appendSmall(sb, turn.userText, colorInkSoft, bold = false)
+            sb.append("\n")
+
+            val answerStart = sb.length
+            sb.append("小安：")
+            sb.setSpan(StyleSpan(Typeface.BOLD), answerStart, sb.length, SPAN_FLAG)
+            sb.setSpan(ForegroundColorSpan(colorBrand), answerStart, sb.length, SPAN_FLAG)
+            sb.append(turn.assistantText)
+        }
+
+        pendingNote?.let { note ->
+            sb.append("\n\n")
+            val start = sb.length
+            sb.append("小安：")
+            sb.setSpan(StyleSpan(Typeface.BOLD), start, sb.length, SPAN_FLAG)
+            sb.setSpan(ForegroundColorSpan(colorBrand), start, sb.length, SPAN_FLAG)
+            sb.append(note)
+        }
+
+        binding.aiStatus.text = sb
+        pendingScrollOffset = if (scrollToNewest) newestTurnStart else -1
+        binding.aiScroll.post {
+            applyPendingScroll()
+            updateScrollHint()
+        }
+    }
+
+    /** 追加一段「小字」——用于「您问：」和提问原文。 */
+    private fun appendSmall(
+        sb: SpannableStringBuilder,
+        text: String,
+        color: Int,
+        bold: Boolean,
+    ) {
+        val start = sb.length
+        sb.append(text)
+        sb.setSpan(RelativeSizeSpan(SMALL_SCALE), start, sb.length, SPAN_FLAG)
+        sb.setSpan(ForegroundColorSpan(color), start, sb.length, SPAN_FLAG)
+        if (bold) sb.setSpan(StyleSpan(Typeface.BOLD), start, sb.length, SPAN_FLAG)
+    }
+
+    /**
+     * 把本轮提问滚到顶部，长辈从提问开始往下读。
+     *
+     * 如果最后一轮回答比较短，提问的位置会超出可滚动范围，
+     * ScrollView 自己会夹到底部——那正好就是我们想要的效果（最新的一问一答全在眼前），
+     * 所以这里不需要额外做边界处理。
+     */
+    private fun applyPendingScroll() {
+        val offset = pendingScrollOffset
+        if (offset < 0) return
+
+        val tv = binding.aiStatus
+        val layout = tv.layout ?: return
+        val length = tv.text?.length ?: return
+        if (length == 0) return
+
+        val safe = offset.coerceIn(0, length - 1)
+        binding.aiScroll.scrollTo(0, layout.getLineTop(layout.getLineForOffset(safe)))
+        pendingScrollOffset = -1
+    }
+
+    /**
+     * 三态提示：
+     * 内容不超一屏 → 整条隐掉；
+     * 前面还有 → 「往上滑，能看前面聊过的」；
+     * 后面还有 → 「往下滑，后面还有」；
+     * 两头都有 → 「上下滑动，翻看前后」。
+     */
+    private fun updateScrollHint() {
+        val sv = binding.aiScroll
+        val content = sv.getChildAt(0) ?: return
+        val inner = sv.height - sv.paddingTop - sv.paddingBottom
+        if (inner <= 0 || content.height <= inner) {
+            binding.aiScrollHint.visibility = View.INVISIBLE
+            return
+        }
+        val above = sv.scrollY > 8
+        val below = content.height - inner - sv.scrollY > 8
+        val label = when {
+            above && below -> "上下滑动，翻看前后"
+            above -> "往上滑，能看前面聊过的"
+            below -> "往下滑，后面还有"
+            else -> null
+        }
+        if (label == null) {
+            binding.aiScrollHint.visibility = View.INVISIBLE
+        } else {
+            binding.aiScrollHint.text = label
+            binding.aiScrollHint.visibility = View.VISIBLE
+        }
+    }
+
+    // ---------------------------------------------------------------- 重新开始
+
+    /**
+     * 清空前先问一句。
+     *
+     * 这个应用的对话框也要照顾长辈：系统默认按钮 14sp 太小，
+     * 这里把按钮和正文都放大到能看清、能按准。
+     */
+    private fun confirmReset() {
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("重新开始")
+            .setMessage("刚才聊的就不留了，从头问，行吗？")
+            .setPositiveButton("重新开始") { _, _ ->
+                session.clear()
+                pendingNote = null
+                pendingScrollOffset = -1
+                renderTranscript()
+            }
+            .setNegativeButton("继续聊", null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.textSize = 22f
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.textSize = 22f
+            dialog.findViewById<android.widget.TextView>(android.R.id.message)?.textSize = 20f
+        }
+        dialog.show()
+    }
+
+    // ---------------------------------------------------------------- 本地兜底
 
     /**
      * 本地即时回答：只认「纯问时间 / 纯问日期 / 打招呼 / 问你会什么」。
@@ -156,6 +358,17 @@ class AssistantActivity : BaseActivity() {
         return "今天是$md，$week。"
     }
 
+    // ---------------------------------------------------------------- 本机动作
+
+    /** 本机动作写成一句人话，留在记录里，后面接着说的时候也认得。 */
+    private fun actionNote(action: AssistantAction): String = when {
+        action.action.contains("药") || action.action.contains("提醒") -> "好，这就带您去设吃药提醒。"
+        action.action.contains("软件") || action.action.contains("应用") -> "好，这就带您去找软件。"
+        action.action.contains("消息") -> "好，这就带您看消息。"
+        action.action.contains("设置") -> "好，这就带您去设置。"
+        else -> "好，这就帮您办「${action.action}」。"
+    }
+
     /** 执行本机动作：直接打开对应页面，而不是只复述确认。 */
     private fun executeLocalAction(action: AssistantAction) {
         val target: Class<*>? = when {
@@ -167,45 +380,17 @@ class AssistantActivity : BaseActivity() {
         }
         if (target != null) {
             startActivity(Intent(this, target))
-        } else {
-            val msg = "我理解您想${action.action}${action.target?.let { "，对象是$it" } ?: ""}。"
-            render(msg)
         }
-    }
-
-    /** 统一渲染回答：重置到顶部、按需显示滑动提示、同步朗读。 */
-    private fun render(text: String, speak: Boolean = true) {
-        binding.aiStatus.text = text
-        binding.aiScroll.post {
-            binding.aiScroll.fullScroll(ScrollView.FOCUS_UP)
-            updateScrollHint()
-        }
-        if (speak) {
-            ElderShellApp.app.speechManager.enqueue(text, SpeechPriority.AI_ANSWER)
-        }
-    }
-
-    /**
-     * 三种状态：
-     * 内容不超一屏 → 整条提示隐掉（只留固定占位，不影响排版）；
-     * 下面还有 → 「在框里上下滑动，能看全文」；
-     * 已经滑到底 → 「已经到底了」，避免出现一条莫名其妙的空白。
-     */
-    private fun updateScrollHint() {
-        val sv = binding.aiScroll
-        val content = sv.getChildAt(0) ?: return
-        val inner = sv.height - sv.paddingTop - sv.paddingBottom
-        if (inner <= 0 || content.height <= inner) {
-            binding.aiScrollHint.visibility = View.INVISIBLE
-            return
-        }
-        val remaining = content.height - inner - sv.scrollY
-        binding.aiScrollHint.text =
-            if (remaining > 8) "在框里上下滑动，能看全文" else "已经到底了"
-        binding.aiScrollHint.visibility = View.VISIBLE
     }
 
     companion object {
+        private const val PLACEHOLDER = "在下面输入想问的事，\n点「问一问」就会回答。\n\n问过的话会一直留着，接着问就行。"
+
+        /** 提问用小字，0.72 倍于正文 26sp，约 19sp。 */
+        private const val SMALL_SCALE = 0.72f
+
+        private const val SPAN_FLAG = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+
         /** 只问时间：「几点」「现在几点了」「什么时间了」 */
         private val TIME_ONLY = Regex(
             "^(现在|请问|那个|打扰一下)*(是)?(几点|几点了|几时|什么时间|什么时间了|多少点了?)[啊呀呢了吧]*$"

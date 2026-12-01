@@ -3,6 +3,7 @@ package com.eldershell.app.ai
 import android.content.Context
 import com.eldershell.core.domain.AssistantAction
 import com.eldershell.core.domain.AssistantIntentParser
+import com.eldershell.core.domain.ChatTurn
 import com.eldershell.core.domain.CloudAssistantClient
 import com.eldershell.core.domain.CloudAssistantException
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +34,10 @@ class CloudAssistantService(private val context: Context) {
      *
      * @return 解析出的动作；云端与本地都识别不了时返回 null（走「没听清」）。
      */
-    suspend fun understand(rawText: String): AssistantAction? = withContext(Dispatchers.IO) {
+    suspend fun understand(
+        rawText: String,
+        history: List<ChatTurn> = emptyList(),
+    ): AssistantAction? = withContext(Dispatchers.IO) {
         val key = configStore.apiKey()
         lastError = null
         if (key.isNullOrBlank()) {
@@ -43,7 +47,7 @@ class CloudAssistantService(private val context: Context) {
 
         val client: CloudAssistantClient = DeepSeekClient(apiKey = key)
         try {
-            val result = client.understand(rawText)
+            val result = client.understand(history, rawText)
             val action = result.toAction()
             if (action == null) lastError = "模型返回的内容无法解析成动作"
             action ?: localParser.parseLocalFallback(rawText)
