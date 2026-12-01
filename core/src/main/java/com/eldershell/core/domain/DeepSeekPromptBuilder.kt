@@ -1,7 +1,7 @@
 package com.eldershell.core.domain
 
 /**
- * 混元大模型 Prompt 构建器（纯函数，可单元测试）。
+ * DeepSeek 大模型 Prompt 构建器（纯函数，可单元测试）。
  *
  * 职责：把「长辈助手」的领域约束翻译成给模型的 system prompt，
  * 并构造要求模型输出结构化 JSON 的 user prompt。
@@ -12,7 +12,7 @@ package com.eldershell.core.domain
  * 3. 输出严格 JSON，便于解析；
  * 4. 用长辈听得懂的温和口语，不越权替长辈做决定。
  */
-class HunyuanPromptBuilder {
+class DeepSeekPromptBuilder {
 
     companion object {
         /** 系统提示词：定义角色 + 意图分类 + 安全边界 + 输出格式。 */

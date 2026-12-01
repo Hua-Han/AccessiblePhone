@@ -113,6 +113,14 @@ class AssistantIntentParser(
                 medication = extractMedication(t),
             )
         }
+        // 本机动作：看消息
+        if (lower.contains("消息") || lower.contains("短信")) {
+            return AssistantAction(type = IntentType.LOCAL_ACTION, action = "看消息")
+        }
+        // 本机动作：设置
+        if (lower.contains("设置") || lower.contains("字号") || lower.contains("字体")) {
+            return AssistantAction(type = IntentType.LOCAL_ACTION, action = "设置")
+        }
         // 本机动作：找软件
         if (lower.contains("找") || lower.contains("打开") || lower.contains("在哪")) {
             return AssistantAction(

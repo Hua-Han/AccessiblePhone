@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
  * 云端助手门面：统一「读密钥 → 调云端 → 失败降级本地」的流程。
  *
  * 使用方（AssistantActivity）只需调用 [understand]，无需关心内部：
- * - 有 API Key → 走混元云端（意图理解 + 闲聊问答）；
+ * - 有 API Key → 走 DeepSeek 云端（意图理解 + 闲聊问答）；
  * - 无 Key / 断网 / 超时 / 失败 → 降级到本地关键词兜底。
  */
 class CloudAssistantService(private val context: Context) {
@@ -41,7 +41,7 @@ class CloudAssistantService(private val context: Context) {
             return@withContext localParser.parseLocalFallback(rawText)
         }
 
-        val client: CloudAssistantClient = HunyuanClient(apiKey = key)
+        val client: CloudAssistantClient = DeepSeekClient(apiKey = key)
         try {
             val result = client.understand(rawText)
             val action = result.toAction()

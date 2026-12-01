@@ -34,6 +34,6 @@ class CloudConfigStore(private val context: Context) {
     }
 
     companion object {
-        private val KEY_API_KEY = stringPreferencesKey("hunyuan_api_key")
+        private val KEY_API_KEY = stringPreferencesKey("deepseek_api_key")
     }
 }

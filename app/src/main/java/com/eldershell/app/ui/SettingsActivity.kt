@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 /**
  * 设置页：字号 4 档调节 + AI 语音 API Key 配置。
  * 字号写入 DataStore 持久化，并立即更新全局字号（缓存 + 重建当前页）；
- * AI Key 存 DataStore，供「问 AI」调用云端混元大模型，不填则走本机关键词。
+ * AI Key 存 DataStore，供「问 AI」调用云端 DeepSeek 大模型，不填则走本机关键词。
  */
 class SettingsActivity : BaseActivity() {
 

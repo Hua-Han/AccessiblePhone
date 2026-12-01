@@ -3,27 +3,25 @@ package com.eldershell.app.ai
 import com.eldershell.core.domain.CloudAssistantClient
 import com.eldershell.core.domain.CloudAssistantException
 import com.eldershell.core.domain.CloudIntentResult
-import com.eldershell.core.domain.HunyuanPromptBuilder
+import com.eldershell.core.domain.DeepSeekPromptBuilder
 import org.json.JSONObject
-import java.io.BufferedReader
-import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 import java.nio.charset.StandardCharsets
 
 /**
- * 腾讯混元大模型客户端（OpenAI 兼容接口）。
+ * DeepSeek 大模型客户端（OpenAI 兼容接口）。
  *
- * 接入点：https://api.hunyuan.cloud.tencent.com/v1/chat/completions
- * 鉴权：Authorization: Bearer <API Key>
- * 模型：默认 hunyuan-turbo（响应快、性价比高，适合长辈助手这种短对话）。
+ * 接入点：https://api.deepseek.com/v1/chat/completions
+ * 鉴权：Authorization: Bearer <API Key>（sk- 开头）
+ * 模型：默认 deepseek-chat（DeepSeek-V3，响应快、性价比高，适合长辈助手这种短对话）。
  *
  * 只用 JDK 的 HttpURLConnection，不引入第三方网络库，减小体积、降低依赖风险。
  */
-class HunyuanClient(
+class DeepSeekClient(
     private val apiKey: String,
-    private val baseUrl: String = "https://api.hunyuan.cloud.tencent.com/v1/chat/completions",
-    private val model: String = "hunyuan-turbo",
+    private val baseUrl: String = "https://api.deepseek.com/v1/chat/completions",
+    private val model: String = "deepseek-chat",
     /** 供测试注入的 HTTP 执行器；生产环境为 null 走真实网络。 */
     private val httpExecutor: ((String, String, String) -> String)? = null,
 ) : CloudAssistantClient {
@@ -38,18 +36,18 @@ class HunyuanClient(
         return parseResponse(raw)
     }
 
-    /** 构造发给混元的请求体（OpenAI chat.completions 格式）。 */
+    /** 构造发给 DeepSeek 的请求体（OpenAI chat.completions 格式）。 */
     private fun buildRequestBody(text: String): String {
         val req = JSONObject().apply {
             put("model", model)
             put("messages", org.json.JSONArray().apply {
                 put(JSONObject().apply {
                     put("role", "system")
-                    put("content", HunyuanPromptBuilder.SYSTEM_PROMPT)
+                    put("content", DeepSeekPromptBuilder.SYSTEM_PROMPT)
                 })
                 put(JSONObject().apply {
                     put("role", "user")
-                    put("content", HunyuanPromptBuilder.userPrompt(text))
+                    put("content", DeepSeekPromptBuilder.userPrompt(text))
                 })
             })
             put("temperature", 0.2) // 低温度：意图解析要稳定、少发挥
@@ -75,21 +73,21 @@ class HunyuanClient(
             val stream = if (code in 200..299) conn.inputStream else conn.errorStream
             val responseText = stream?.bufferedReader(StandardCharsets.UTF_8)?.use { it.readText() } ?: ""
             if (code !in 200..299) {
-                throw CloudAssistantException("混元接口返回错误码 $code：${responseText.take(200)}")
+                throw CloudAssistantException("DeepSeek 接口返回错误码 $code：${responseText.take(200)}")
             }
             responseText
         } catch (e: CloudAssistantException) {
-            android.util.Log.e("HunyuanClient", "调用混元失败: ${e.message}")
+            android.util.Log.e("DeepSeekClient", "调用 DeepSeek 失败: ${e.message}")
             throw e
         } catch (e: Exception) {
-            android.util.Log.e("HunyuanClient", "调用混元异常", e)
-            throw CloudAssistantException("调用混元失败：${e.message}", e)
+            android.util.Log.e("DeepSeekClient", "调用 DeepSeek 异常", e)
+            throw CloudAssistantException("调用 DeepSeek 失败：${e.message}", e)
         } finally {
             conn.disconnect()
         }
     }
 
-    /** 解析混元返回，提取模型输出的 JSON 内容并映射成 [CloudIntentResult]。 */
+    /** 解析 DeepSeek 返回，提取模型输出的 JSON 内容并映射成 [CloudIntentResult]。 */
     private fun parseResponse(raw: String): CloudIntentResult {
         // 第一层：OpenAI 格式 { choices: [ { message: { content: "..." } } ] }
         val content = try {
@@ -102,7 +100,7 @@ class HunyuanClient(
         }
 
         if (content.isNullOrBlank()) {
-            throw CloudAssistantException("混元返回内容为空")
+            throw CloudAssistantException("DeepSeek 返回内容为空")
         }
 
         // 第二层：content 里是模型输出的 JSON（可能被模型包了 markdown 代码块，做清洗）

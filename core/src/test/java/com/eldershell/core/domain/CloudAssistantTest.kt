@@ -58,7 +58,7 @@ class CloudAssistantTest {
 
     @Test
     fun `prompt 包含安全边界约束`() {
-        val p = HunyuanPromptBuilder.SYSTEM_PROMPT
+        val p = DeepSeekPromptBuilder.SYSTEM_PROMPT
         // 三类意图都在
         assertTrue(p.contains("answer"))
         assertTrue(p.contains("local_action"))
@@ -71,7 +71,7 @@ class CloudAssistantTest {
 
     @Test
     fun `userPrompt 包含长辈原话`() {
-        val p = HunyuanPromptBuilder.userPrompt("帮我给闺女打电话")
+        val p = DeepSeekPromptBuilder.userPrompt("帮我给闺女打电话")
         assertTrue(p.contains("帮我给闺女打电话"))
     }
 }
