@@ -8,6 +8,8 @@ import android.view.View
 import android.widget.GridLayout
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -56,6 +58,13 @@ class MainActivity : BaseActivity() {
         buildCards()
         updateClock()
         binding.homeAllApps.setOnClickListener { openAllApps() }
+        binding.homeExit.setOnClickListener {
+            Toast.makeText(this, "请长按退出按钮才能退出桌面", Toast.LENGTH_SHORT).show()
+        }
+        binding.homeExit.setOnLongClickListener {
+            showExitConfirm()
+            true
+        }
         observeMessages()
     }
 
@@ -95,6 +104,16 @@ class MainActivity : BaseActivity() {
 
     private fun openAllApps() {
         startActivity(Intent(this, AllAppsActivity::class.java))
+    }
+
+    /** 长按退出：先弹确认框，防止误触退出。 */
+    private fun showExitConfirm() {
+        AlertDialog.Builder(this)
+            .setTitle("退出桌面")
+            .setMessage("确定要退出安心桌面吗？\n退出后会回到手机原来的桌面。")
+            .setPositiveButton("退出") { _, _ -> moveTaskToBack(true) }
+            .setNegativeButton("取消", null)
+            .show()
     }
 
     /** 有新消息时在首页顶部亮黑色横幅，点击进入消息页。 */

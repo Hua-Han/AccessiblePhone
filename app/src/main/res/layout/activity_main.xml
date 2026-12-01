@@ -83,4 +83,19 @@
         android:text="@string/home_apps"
         android:contentDescription="所有软件，点开查看和打开手机上装的软件" />
 
+    <!-- 底部：退出（长按才退出，防止误触） -->
+    <TextView
+        android:id="@+id/home_exit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:padding="6dp"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:textSize="15sp"
+        android:textColor="@color/ink_soft"
+        android:text="退出（长按）"
+        android:contentDescription="长按此按钮退出桌面，防止误触" />
+
 </LinearLayout>

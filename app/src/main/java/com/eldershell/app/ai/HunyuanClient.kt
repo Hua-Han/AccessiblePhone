@@ -79,8 +79,10 @@ class HunyuanClient(
             }
             responseText
         } catch (e: CloudAssistantException) {
+            android.util.Log.e("HunyuanClient", "调用混元失败: ${e.message}")
             throw e
         } catch (e: Exception) {
+            android.util.Log.e("HunyuanClient", "调用混元异常", e)
             throw CloudAssistantException("调用混元失败：${e.message}", e)
         } finally {
             conn.disconnect()

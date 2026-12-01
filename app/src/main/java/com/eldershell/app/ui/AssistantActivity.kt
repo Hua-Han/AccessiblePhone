@@ -44,7 +44,12 @@ class AssistantActivity : BaseActivity() {
         lifecycleScope.launch {
             val action = cloud.understand(text)
             if (action == null) {
-                binding.aiStatus.text = "没听懂，请换个说法，或到「设置」里填写 API Key。"
+                val err = cloud.lastError
+                binding.aiStatus.text = if (err != null) {
+                    "AI 服务出错：$err"
+                } else {
+                    "没听懂，请换个说法，或到「设置」里填写 API Key。"
+                }
                 ElderShellApp.app.speechManager.enqueue("没听懂，请再说一遍", SpeechPriority.AI_ANSWER)
                 return@launch
             }

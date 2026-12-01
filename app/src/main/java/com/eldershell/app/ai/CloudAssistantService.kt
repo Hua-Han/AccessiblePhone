@@ -20,6 +20,11 @@ class CloudAssistantService(private val context: Context) {
     private val configStore = CloudConfigStore(context)
     private val localParser = AssistantIntentParser()
 
+    /** 最近一次云端调用失败原因（null 表示成功或未调用）。供 UI 展示，便于排查。 */
+    @Volatile
+    var lastError: String? = null
+        private set
+
     /** 是否已配置 API Key（同步检查，供 UI 决定提示文案）。 */
     suspend fun hasApiKey(): Boolean = configStore.apiKey() != null
 
@@ -30,6 +35,7 @@ class CloudAssistantService(private val context: Context) {
      */
     suspend fun understand(rawText: String): AssistantAction? = withContext(Dispatchers.IO) {
         val key = configStore.apiKey()
+        lastError = null
         if (key.isNullOrBlank()) {
             // 无 Key：直接本地兜底
             return@withContext localParser.parseLocalFallback(rawText)
@@ -38,9 +44,12 @@ class CloudAssistantService(private val context: Context) {
         val client: CloudAssistantClient = HunyuanClient(apiKey = key)
         try {
             val result = client.understand(rawText)
-            result.toAction() ?: localParser.parseLocalFallback(rawText)
+            val action = result.toAction()
+            if (action == null) lastError = "模型返回的内容无法解析成动作"
+            action ?: localParser.parseLocalFallback(rawText)
         } catch (e: CloudAssistantException) {
-            // 云端失败：降级本地
+            // 云端失败：降级本地，但记录原因供 UI 展示
+            lastError = e.message
             localParser.parseLocalFallback(rawText)
         }
     }
