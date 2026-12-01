@@ -74,4 +74,20 @@ class CloudAssistantTest {
         val p = DeepSeekPromptBuilder.userPrompt("帮我给闺女打电话")
         assertTrue(p.contains("帮我给闺女打电话"))
     }
+
+    @Test
+    fun `prompt 覆盖长辈日常生活场景且不限制篇幅`() {
+        val p = DeepSeekPromptBuilder.SYSTEM_PROMPT
+        // 覆盖面：身体用药、吃喝起居、出门办事、手机使用、防骗、家常
+        assertTrue("缺少用药场景", p.contains("药"))
+        assertTrue("缺少吃喝场景", p.contains("吃"))
+        assertTrue("缺少出门办事场景", p.contains("出门") || p.contains("医保"))
+        assertTrue("缺少手机使用场景", p.contains("手机"))
+        assertTrue("缺少防骗场景", p.contains("骗"))
+        // 说话方式：口语直白、句子短、不限字数
+        assertTrue("未要求短句口语", p.contains("句子要短"))
+        assertTrue("未放开篇幅上限", p.contains("上限"))
+        // 禁止把 markdown 排版符号念给长辈
+        assertTrue("未禁止星号表情等符号", p.contains("星号") && p.contains("表情符号"))
+    }
 }

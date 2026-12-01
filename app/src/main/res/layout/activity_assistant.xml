@@ -4,30 +4,90 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/paper"
-    android:padding="20dp"
-    android:gravity="center_horizontal">
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="30sp"
+        android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="@color/ink"
         android:gravity="center"
         android:contentDescription="@null"
         android:text="问 AI" />
 
-    <TextView
-        android:id="@+id/ai_status"
+    <!--
+      回答区：卡片 + 可上下滑动。
+      之前是固定高度居中的 TextView，字一多就直接溢出看不到；
+      现在改成 ScrollView，右边缘有 8dp 常显滚动条，内容超长能一直滑到底。
+    -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="20dp"
-        android:textSize="28sp"
-        android:textColor="@color/ink"
-        android:gravity="center"
-        android:lineSpacingExtra="8dp"
-        android:text="在下面输入想问的问题，\n点「问一问」就会回答。" />
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_answer_card">
+
+        <ScrollView
+            android:id="@+id/ai_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="false"
+            android:scrollbarSize="8dp"
+            android:scrollbarStyle="insideInset"
+            android:scrollbarThumbVertical="@drawable/scrollbar_thumb"
+            android:scrollbarTrackVertical="@android:color/transparent"
+            android:paddingStart="20dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp"
+            android:clipToPadding="false"
+            android:overScrollMode="ifContentScrolls">
+
+            <TextView
+                android:id="@+id/ai_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="26sp"
+                android:textColor="@color/ink"
+                android:gravity="start|top"
+                android:lineSpacingExtra="10dp"
+                android:textIsSelectable="true"
+                android:text="在下面输入想问的事，\n点「问一问」就会回答。" />
+        </ScrollView>
+    </FrameLayout>
+
+    <!--
+      内容超出卡片高度时才亮出提示。
+      高度固定 44dp、不用 GONE 用 INVISIBLE：避免提示一出现就挤压卡片，
+      导致文字重新排版、滑动提示反复闪烁。
+    -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp">
+
+        <TextView
+            android:id="@+id/ai_scroll_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:background="@drawable/bg_scroll_hint"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/paper"
+            android:text="在框里上下滑动，能看全文"
+            android:visibility="invisible" />
+    </FrameLayout>
 
     <!-- 文字输入框 -->
     <EditText
@@ -35,25 +95,30 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="64dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:gravity="top"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:gravity="top|start"
         android:textSize="22sp"
         android:textColor="@color/ink"
         android:textColorHint="@color/ink_soft"
         android:background="@color/paper_soft"
-        android:hint="例如：明天天气怎么样"
-        android:inputType="text"
+        android:hint="例如：血压高平时要注意什么"
+        android:inputType="textMultiLine"
         android:maxLines="3"
         android:contentDescription="输入想问的问题" />
 
     <Button
         android:id="@+id/ai_ask"
         android:layout_width="match_parent"
-        android:layout_height="96dp"
-        android:layout_marginTop="16dp"
-        android:textSize="30sp"
+        android:layout_height="wrap_content"
+        android:minHeight="84dp"
+        android:layout_marginTop="12dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="@color/paper"
         android:backgroundTint="@color/brand"
@@ -63,9 +128,12 @@
     <Button
         android:id="@+id/ai_back"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="12dp"
-        android:textSize="24sp"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_marginTop="10dp"
+        android:textSize="22sp"
         android:textColor="@color/paper"
         android:backgroundTint="@color/brand"
         android:text="@string/back_home"

@@ -50,7 +50,10 @@ class DeepSeekClient(
                     put("content", DeepSeekPromptBuilder.userPrompt(text))
                 })
             })
-            put("temperature", 0.2) // 低温度：意图解析要稳定、少发挥
+            // 意图分类靠 prompt 约束即可；温度稍高一点，口语回答才不会干巴。
+            put("temperature", 0.5)
+            // 允许长回答：长辈问「血压高怎么办」这类，答案要能讲透，不能被截断。
+            put("max_tokens", 2048)
         }
         return req.toString()
     }
@@ -61,7 +64,8 @@ class DeepSeekClient(
         return try {
             conn.requestMethod = "POST"
             conn.connectTimeout = 15_000
-            conn.readTimeout = 30_000
+            // 长回答生成更慢，读超时给到 60 秒，避免内容生成到一半被判超时。
+            conn.readTimeout = 60_000
             conn.doOutput = true
             conn.setRequestProperty("Content-Type", "application/json")
             conn.setRequestProperty("Authorization", "Bearer $apiKey")
@@ -117,13 +121,30 @@ class DeepSeekClient(
                 answerText = obj.optString("answer").takeIf { it.isNotBlank() },
             )
         } catch (e: Exception) {
-            // 模型没输出合法 JSON（可能直接给了答案文本），退化为纯问答
+            // JSON 整体解析失败。答案可能很长，模型偶尔会漏转义引号导致结构坏掉，
+            // 这里先尝试单独把 answer 字段抠出来，避免把整段 JSON 原样念给长辈听。
+            val salvaged = salvageAnswer(content)
             CloudIntentResult(
                 intentType = "answer", action = null, target = null,
                 timeText = null, medication = null, searchTarget = null,
-                answerText = content.trim(),
+                answerText = salvaged ?: content.trim(),
             )
         }
+    }
+
+    /** 从坏掉的 JSON 里抢救 answer 字段的值（转义字符还原）。失败返回 null。 */
+    private fun salvageAnswer(content: String): String? {
+        val m = Regex("\"answer\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"").find(content) ?: return null
+        val raw = m.groupValues[1]
+        if (raw.isBlank()) return null
+        return raw
+            .replace("\\n", "\n")
+            .replace("\\r", "")
+            .replace("\\t", " ")
+            .replace("\\\"", "\"")
+            .replace("\\\\", "\\")
+            .trim()
+            .takeIf { it.isNotEmpty() }
     }
 
     /** 从模型输出里抠出 JSON 片段（去掉可能的 ```json ... ``` 包裹）。 */

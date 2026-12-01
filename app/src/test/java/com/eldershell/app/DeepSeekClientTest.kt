@@ -106,7 +106,7 @@ class DeepSeekClientTest {
             },
         ).understand("帮我给闺女打电话")
 
-        assertTrue(capturedBody.contains("deepseek-chat"))
+        assertTrue(capturedBody.contains("deepseek-flash"))
         assertTrue(capturedBody.contains("system"))
         assertTrue(capturedBody.contains("帮我给闺女打电话"))
     }
