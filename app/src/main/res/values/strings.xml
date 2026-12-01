@@ -19,4 +19,17 @@
     <string name="btn_no">不是</string>
     <string name="btn_taken">我吃了</string>
     <string name="btn_later">10 分钟后再提醒</string>
+
+    <!-- 设置页 -->
+    <string name="settings_ai_title">AI 语音助手（选填）</string>
+    <string name="settings_ai_key">填写混元 API Key</string>
+    <string name="settings_ai_key_set">已设置 API Key（点此修改）</string>
+    <string name="settings_ai_hint">在此粘贴混元 API Key</string>
+    <string name="settings_ai_dialog_title">填写混元 API Key</string>
+    <string name="settings_ai_dialog_msg">填了之后「问 AI」会用云端大模型回答，不填则用本机关键词。把腾讯混元的 API Key 粘贴到下面：</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_clear">清除</string>
+    <string name="btn_cancel">取消</string>
+    <string name="toast_ai_key_saved">已保存 API Key</string>
+    <string name="toast_ai_key_cleared">已清除，将使用本机关键词</string>
 </resources>

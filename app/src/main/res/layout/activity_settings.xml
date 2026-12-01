@@ -79,6 +79,26 @@
         android:text="服务与权限引导"
         android:contentDescription="开启无障碍、通知监听、悬浮窗等权限" />
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textSize="24sp"
+        android:textColor="@color/ink"
+        android:text="@string/settings_ai_title" />
+
+    <Button
+        android:id="@+id/ai_key"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="12dp"
+        android:textSize="22sp"
+        android:textColor="@color/ink"
+        android:backgroundTint="@color/paper_soft"
+        android:textAllCaps="false"
+        android:text="@string/settings_ai_key"
+        android:contentDescription="@string/settings_ai_key" />
+
     <Button
         android:id="@+id/settings_back"
         android:layout_width="match_parent"

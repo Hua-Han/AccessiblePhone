@@ -7,12 +7,14 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import androidx.lifecycle.lifecycleScope
 import com.eldershell.app.ElderShellApp
+import com.eldershell.app.ai.CloudAssistantService
 import com.eldershell.app.databinding.ActivityAssistantBinding
 import com.eldershell.app.perm.PermissionManager
-import com.eldershell.core.domain.AssistantIntentParser
 import com.eldershell.core.domain.IntentType
 import com.eldershell.core.domain.SpeechPriority
+import kotlinx.coroutines.launch
 
 /**
  * AI 语音助手：按住说话 → 系统语音识别 → 意图解析 → 大字显示 + TTS 播报 / 跳到对应页。
@@ -21,7 +23,7 @@ import com.eldershell.core.domain.SpeechPriority
 class AssistantActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAssistantBinding
-    private val parser = AssistantIntentParser()
+    private val cloud by lazy { CloudAssistantService(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,26 +67,29 @@ class AssistantActivity : BaseActivity() {
     }
 
     private fun handleText(text: String) {
-        val action = parser.parseLocalFallback(text)
-        if (action == null) {
-            binding.aiStatus.text = "没听清，请再说一遍。"
-            ElderShellApp.app.speechManager.enqueue("没听清，请再说一遍", SpeechPriority.AI_ANSWER)
-            return
-        }
-        when (action.type) {
-            IntentType.ANSWER -> {
-                val ans = action.answerText ?: "好的"
-                binding.aiStatus.text = ans
-                ElderShellApp.app.speechManager.enqueue(ans, SpeechPriority.AI_ANSWER)
+        binding.aiStatus.text = "正在想……"
+        lifecycleScope.launch {
+            val action = cloud.understand(text)
+            if (action == null) {
+                binding.aiStatus.text = "没听清，请再说一遍。"
+                ElderShellApp.app.speechManager.enqueue("没听清，请再说一遍", SpeechPriority.AI_ANSWER)
+                return@launch
             }
-            IntentType.LOCAL_ACTION -> {
-                val msg = "我理解您想${action.action}${action.target?.let { "，对象是$it" } ?: ""}，对吗？"
-                binding.aiStatus.text = msg
-                ElderShellApp.app.speechManager.enqueue(msg, SpeechPriority.AI_ANSWER)
-            }
-            IntentType.OUTGOING_ACTION -> {
-                val video = action.action.contains("视频")
-                startActivity(Intent(this, CallActivity::class.java).putExtra("video", video))
+            when (action.type) {
+                IntentType.ANSWER -> {
+                    val ans = action.answerText ?: "好的"
+                    binding.aiStatus.text = ans
+                    ElderShellApp.app.speechManager.enqueue(ans, SpeechPriority.AI_ANSWER)
+                }
+                IntentType.LOCAL_ACTION -> {
+                    val msg = "我理解您想${action.action}${action.target?.let { "，对象是$it" } ?: ""}，对吗？"
+                    binding.aiStatus.text = msg
+                    ElderShellApp.app.speechManager.enqueue(msg, SpeechPriority.AI_ANSWER)
+                }
+                IntentType.OUTGOING_ACTION -> {
+                    val video = action.action.contains("视频")
+                    startActivity(Intent(this@AssistantActivity, CallActivity::class.java).putExtra("video", video))
+                }
             }
         }
     }
