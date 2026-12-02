@@ -26,7 +26,10 @@ import com.eldershell.app.ElderShellApp
 import com.eldershell.app.R
 import com.eldershell.app.databinding.ActivityMainBinding
 import com.eldershell.app.perm.PermissionManager
+import com.eldershell.app.weather.QWeatherClient
 import com.eldershell.core.domain.SpeechPriority
+import com.eldershell.core.domain.WeatherData
+import com.eldershell.core.domain.WeatherKind
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -46,6 +49,7 @@ class MainActivity : BaseActivity() {
     private var lastChimeHour = -1
     private var flashlightOn = false
     private var flashlightIconView: ImageView? = null
+    private var lastWeather: WeatherData? = null
 
     private val clockTick = object : Runnable {
         override fun run() {
@@ -91,6 +95,7 @@ class MainActivity : BaseActivity() {
             true
         }
         observeMessages()
+        loadWeather()
         requestAllPermissions()
     }
 
@@ -307,6 +312,48 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    /** 加载天气并显示到首页天气栏。 */
+    private fun loadWeather() {
+        binding.homeWeather.setOnClickListener { announceWeather() }
+        lifecycleScope.launch {
+            runCatching {
+                QWeatherClient(apiKey = QWEATHER_API_KEY, apiHost = QWEATHER_API_HOST).now(DEFAULT_LOCATION)
+            }.onSuccess { weather ->
+                showWeather(weather)
+            }.onFailure {
+                // 云端失败：显示占位文案，点击可语音提示
+                binding.homeWeatherText.text = "点击查看天气"
+            }
+        }
+    }
+
+    /** 更新天气栏 UI。 */
+    private fun showWeather(weather: WeatherData) {
+        val w = weather.copy(city = DEFAULT_CITY)
+        lastWeather = w
+        binding.homeWeatherIcon.setImageResource(weatherIcon(w.kind))
+        binding.homeWeatherTemp.text = "${w.temp}°"
+        binding.homeWeatherText.text = "${w.text} · ${w.city}"
+    }
+
+    /** 天气类型 → 本地图标。 */
+    private fun weatherIcon(kind: WeatherKind): Int = when (kind) {
+        WeatherKind.SUNNY -> R.drawable.ic_weather_sunny
+        WeatherKind.CLOUDY -> R.drawable.ic_weather_cloudy
+        WeatherKind.OVERCAST -> R.drawable.ic_weather_overcast
+        WeatherKind.RAINY -> R.drawable.ic_weather_rainy
+        WeatherKind.SNOWY -> R.drawable.ic_weather_snowy
+        WeatherKind.FOGGY -> R.drawable.ic_weather_foggy
+        WeatherKind.UNKNOWN -> R.drawable.ic_weather_sunny
+    }
+
+    /** 点击天气栏 → 语音播报天气。 */
+    private fun announceWeather() {
+        val weather = lastWeather
+        val text = weather?.spokenText() ?: "天气还没加载出来，请稍后再试"
+        ElderShellApp.app.speechManager.enqueue(text, SpeechPriority.FEEDBACK)
+    }
+
     private fun updateClock() {
         val now = Date()
         binding.homeClock.text = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
@@ -334,13 +381,13 @@ class MainActivity : BaseActivity() {
         val now = Date()
         val hour = SimpleDateFormat("HH", Locale.getDefault()).format(now).toIntOrNull() ?: 12
         val minute = SimpleDateFormat("mm", Locale.getDefault()).format(now).toIntOrNull() ?: 0
-        ElderShellApp.app.speechManager.enqueue(spokenTime(hour, minute), SpeechPriority.FEEDBACK, "tap_time")
+        ElderShellApp.app.speechManager.enqueue(spokenTime(hour, minute), SpeechPriority.FEEDBACK)
     }
 
     /** 点击日期 → 语音播报今天日期和星期。 */
     private fun announceDate() {
         val date = SimpleDateFormat("M月d日，EEEE", Locale.CHINA).format(Date())
-        ElderShellApp.app.speechManager.enqueue("今天是${date}", SpeechPriority.FEEDBACK, "tap_date")
+        ElderShellApp.app.speechManager.enqueue("今天是${date}", SpeechPriority.FEEDBACK)
     }
 
     /** 口语化时间：现在是下午3点25分 / 现在是上午10点整。 */
@@ -361,5 +408,13 @@ class MainActivity : BaseActivity() {
     companion object {
         private const val REQ_CAMERA = 3001
         private const val REQ_ALL = 3002
+        /** 和风天气 API Key（需到 https://dev.qweather.com 注册，免费版即可）。 */
+        private const val QWEATHER_API_KEY = "7cc384cf90cf43a89ff5f63d648c143b"
+        /** 和风天气专属 API Host（控制台「设置」里查看）。 */
+        private const val QWEATHER_API_HOST = "mw6x8bjkn9.re.qweatherapi.com"
+        /** 默认城市（显示名）。 */
+        private const val DEFAULT_CITY = "广州"
+        /** 默认城市经纬度（用于 API 查询，广州）。 */
+        private const val DEFAULT_LOCATION = "113.26,23.13"
     }
 }

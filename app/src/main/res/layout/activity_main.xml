@@ -71,6 +71,47 @@
             android:contentDescription="@null"
             android:text="11月30日 · 星期日" />
 
+        <!-- 天气栏（时钟下方，点击收听天气预报） -->
+        <LinearLayout
+            android:id="@+id/home_weather"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/bg_weather_bar"
+            android:padding="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="天气，点击收听天气预报">
+
+            <ImageView
+                android:id="@+id/home_weather_icon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_weather_sunny"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/home_weather_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink"
+                android:text="26°" />
+
+            <TextView
+                android:id="@+id/home_weather_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textSize="17sp"
+                android:textColor="@color/ink_soft_v2"
+                android:text="晴 · 广州" />
+        </LinearLayout>
+
         <!-- 常驻提示条（新消息 / 未接来电 / 未吃药） -->
         <TextView
             android:id="@+id/home_banner"
