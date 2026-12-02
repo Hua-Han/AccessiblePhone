@@ -3,55 +3,86 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/stop_bg"
-    android:padding="24dp"
-    android:gravity="center">
+    android:background="@color/home_bg"
+    android:gravity="center"
+    android:padding="24dp">
 
-    <TextView
-        android:id="@+id/intercept_title"
+    <!-- 白色圆角卡片 -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="@color/stop"
-        android:gravity="center"
-        android:lineSpacingExtra="6dp"
-        android:contentDescription="@null"
-        android:text="这可能是广告。" />
+        android:orientation="vertical"
+        android:background="@drawable/bg_intercept_card"
+        android:padding="28dp"
+        android:gravity="center_horizontal">
 
-    <TextView
-        android:id="@+id/countdown"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:textSize="22sp"
-        android:textColor="@color/stop"
-        android:gravity="center"
-        android:text="30 秒不点，就当作「不装」" />
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="@drawable/ic_warning_shield"
+            android:importantForAccessibility="no"
+            android:contentDescription="@null" />
 
-    <!-- 默认焦点：红色「不是」 -->
-    <Button
-        android:id="@+id/btnNot"
-        android:layout_width="match_parent"
-        android:layout_height="96dp"
-        android:layout_marginTop="32dp"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/paper"
-        android:backgroundTint="@color/stop"
-        android:text="不是，我不要"
-        android:contentDescription="不是，我不要。点这里退回。" />
+        <TextView
+            android:id="@+id/intercept_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:contentDescription="@null"
+            android:text="小心！可能是广告" />
 
-    <Button
-        android:id="@+id/btnYes"
-        android:layout_width="match_parent"
-        android:layout_height="96dp"
-        android:layout_marginTop="16dp"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/paper"
-        android:backgroundTint="@color/ok"
-        android:text="是，我要装"
-        android:contentDescription="是，我要装。点这里继续安装。" />
+        <TextView
+            android:id="@+id/intercept_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="22sp"
+            android:textColor="@color/ink_soft_v2"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:contentDescription="@null"
+            android:text="这个页面想让你下载软件，请看清再点" />
 
+        <TextView
+            android:id="@+id/countdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/warn_ink"
+            android:gravity="center"
+            android:text="30 秒后自动选「不要」" />
+
+        <!-- 默认焦点：红色「不是」 -->
+        <Button
+            android:id="@+id/btnNot"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="28dp"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/paper"
+            android:backgroundTint="@color/stop"
+            android:text="不是，我不要"
+            android:contentDescription="不是，我不要。点这里退回。" />
+
+        <Button
+            android:id="@+id/btnYes"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="14dp"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/paper"
+            android:backgroundTint="@color/ok"
+            android:text="是，我要装"
+            android:contentDescription="是，我要装。点这里继续安装。" />
+
+    </LinearLayout>
 </LinearLayout>

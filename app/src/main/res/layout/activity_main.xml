@@ -49,10 +49,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textSize="52sp"
+            android:textSize="72sp"
             android:textStyle="bold"
             android:textColor="@color/ink"
             android:gravity="center_horizontal"
+            android:clickable="true"
+            android:focusable="true"
             android:contentDescription="@null"
             android:text="10:00" />
 
@@ -61,9 +63,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textSize="14sp"
+            android:textSize="22sp"
             android:textColor="@color/ink_soft_v2"
             android:gravity="center_horizontal"
+            android:clickable="true"
+            android:focusable="true"
             android:contentDescription="@null"
             android:text="11月30日 · 星期日" />
 

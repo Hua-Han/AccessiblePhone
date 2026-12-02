@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/paper"
+    android:background="@color/home_bg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -24,107 +24,424 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textSize="22sp"
-            android:textColor="@color/ink_soft"
+            android:layout_marginTop="10dp"
+            android:textSize="18sp"
+            android:textColor="@color/ink_soft_v2"
             android:gravity="center"
             android:lineSpacingExtra="4dp"
-            android:text="请开启下面 6 项，功能才能正常使用。\n点每一项会跳到对应设置页，开完回来会自动打勾。" />
+            android:text="开启下面的权限，安心桌面才能正常使用" />
 
-        <Button
+        <!-- 无障碍服务 -->
+        <LinearLayout
             android:id="@+id/setup_accessibility"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
             android:layout_marginTop="20dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:gravity="start|center_vertical"
-            android:textSize="22sp"
-            android:textColor="@color/ink"
-            android:backgroundTint="@color/paper_soft"
-            android:text="开启无障碍服务（识别广告、读屏）" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_intercept_card"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <Button
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="9dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_setup_accessibility"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ink"
+                    android:text="无障碍服务" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink_soft_v2"
+                    android:text="识别广告、读屏" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_accessibility_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/pending"
+                android:text="去开启" />
+        </LinearLayout>
+
+        <!-- 消息朗读（通知监听） -->
+        <LinearLayout
             android:id="@+id/setup_notification"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
-            android:layout_marginTop="10dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:gravity="start|center_vertical"
-            android:textSize="22sp"
-            android:textColor="@color/ink"
-            android:backgroundTint="@color/paper_soft"
-            android:text="开启消息朗读（通知监听）" />
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_intercept_card"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <Button
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="9dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_setup_message"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ink"
+                    android:text="消息朗读" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink_soft_v2"
+                    android:text="朗读新消息" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_notification_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/pending"
+                android:text="去开启" />
+        </LinearLayout>
+
+        <!-- 悬浮窗 -->
+        <LinearLayout
             android:id="@+id/setup_overlay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
-            android:layout_marginTop="10dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:gravity="start|center_vertical"
-            android:textSize="22sp"
-            android:textColor="@color/ink"
-            android:backgroundTint="@color/paper_soft"
-            android:text="允许悬浮窗（拦截/来电提醒）" />
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_intercept_card"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <Button
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="9dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_setup_overlay"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ink"
+                    android:text="悬浮窗" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink_soft_v2"
+                    android:text="拦截、来电提醒" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_overlay_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/pending"
+                android:text="去开启" />
+        </LinearLayout>
+
+        <!-- 通知 -->
+        <LinearLayout
             android:id="@+id/setup_notif_perm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
-            android:layout_marginTop="10dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:gravity="start|center_vertical"
-            android:textSize="22sp"
-            android:textColor="@color/ink"
-            android:backgroundTint="@color/paper_soft"
-            android:text="允许通知（吃药提醒）" />
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_intercept_card"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <Button
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="9dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_setup_notify"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ink"
+                    android:text="通知" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink_soft_v2"
+                    android:text="吃药提醒" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_notif_perm_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/pending"
+                android:text="去开启" />
+        </LinearLayout>
+
+        <!-- 来电状态 -->
+        <LinearLayout
             android:id="@+id/setup_phone_state"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
-            android:layout_marginTop="10dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:gravity="start|center_vertical"
-            android:textSize="22sp"
-            android:textColor="@color/ink"
-            android:backgroundTint="@color/paper_soft"
-            android:text="允许读取来电状态（防诈骗提醒）" />
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_intercept_card"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <Button
-            android:id="@+id/setup_home"
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="9dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_setup_phone"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ink"
+                    android:text="来电状态" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink_soft_v2"
+                    android:text="识别来电" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_phone_state_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/pending"
+                android:text="去开启" />
+        </LinearLayout>
+
+        <!-- 设备管理器 -->
+        <LinearLayout
+            android:id="@+id/setup_admin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
-            android:layout_marginTop="10dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:gravity="start|center_vertical"
-            android:textSize="22sp"
-            android:textColor="@color/ink"
-            android:backgroundTint="@color/paper_soft"
-            android:text="@string/setup_home" />
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_intercept_card"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="9dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_setup_admin"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ink"
+                    android:text="设备管理器" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink_soft_v2"
+                    android:text="锁屏、防卸载" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_admin_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/pending"
+                android:text="去开启" />
+        </LinearLayout>
+
+        <!-- 忽略电池优化 -->
+        <LinearLayout
+            android:id="@+id/setup_battery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_intercept_card"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="9dp"
+                android:background="@drawable/bg_circle"
+                android:src="@drawable/ic_setup_battery"
+                android:importantForAccessibility="no"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ink"
+                    android:text="忽略电池优化" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink_soft_v2"
+                    android:text="后台保活" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_battery_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/pending"
+                android:text="去开启" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/setup_done"
             android:layout_width="match_parent"
             android:layout_height="72dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
             android:textSize="24sp"
             android:textColor="@color/paper"
             android:backgroundTint="@color/brand"
-            android:text="完成，进入桌面"
+            android:text="完成"
             android:contentDescription="完成设置" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textSize="15sp"
+            android:textColor="@color/ink_soft_v2"
+            android:gravity="center"
+            android:text="安心桌面，为长辈设计的更简单、更暖心的桌面体验" />
 
     </LinearLayout>
 </ScrollView>

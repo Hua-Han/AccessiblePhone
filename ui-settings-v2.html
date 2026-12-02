@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安心桌面 · 设置页 UI v2（完整版）</title>
+<style>
+  :root{
+    --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --ink-soft:#86868B; --line:#EDEDF0;
+    --brand:#123C69; --brand-soft:#EAF1FB; --on:#34C759;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(150deg,#E9E9EE,#F3F3F6);color:var(--ink);padding:40px 24px 60px;}
+  .head{max-width:460px;margin:0 auto 6px;}
+  .head h1{font-size:22px;font-weight:700;}
+  .head p{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.7;}
+  .row{max-width:460px;margin:24px auto 0;display:flex;justify-content:center;}
+
+  .phone{width:306px;height:648px;background:#09090b;border-radius:46px;padding:12px;
+    box-shadow:0 30px 60px rgba(20,20,30,.30),0 6px 14px rgba(20,20,30,.18);}
+  .screen{width:100%;height:100%;background:var(--bg);border-radius:35px;overflow:hidden;display:flex;flex-direction:column;}
+  .statusbar{height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600;color:var(--ink);}
+
+  .navbar{height:46px;flex-shrink:0;display:flex;align-items:center;position:relative;padding:0 8px;}
+  .back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+  .back svg{width:22px;height:22px;}
+  .navbar .title{position:absolute;left:0;right:0;text-align:center;font-size:19px;font-weight:700;pointer-events:none;}
+
+  .scroll{flex:1;overflow-y:auto;padding:0 16px 20px;scrollbar-width:none;}
+  .scroll::-webkit-scrollbar{display:none;}
+
+  .sec{margin-top:18px;font-size:13px;font-weight:600;color:var(--ink-soft);padding-left:6px;}
+  .card{margin-top:8px;background:var(--card);border-radius:18px;border:1px solid var(--line);
+    box-shadow:0 1px 2px rgba(20,20,30,.04);overflow:hidden;}
+
+  /* 字号单选行 */
+  .frow{display:flex;align-items:center;gap:14px;padding:0 16px;height:56px;border-bottom:1px solid var(--line);}
+  .frow:last-child{border-bottom:none;}
+  .frow .lbl{flex:1;}
+  .frow .ck{width:24px;height:24px;border-radius:50%;border:2px solid #C7C7CC;display:flex;align-items:center;justify-content:center;color:#fff;}
+  .frow.sel{background:var(--brand-soft);}
+  .frow.sel .ck{background:var(--brand);border-color:var(--brand);}
+  .frow.sel .ck svg{width:14px;height:14px;}
+  .frow.sel .lbl{color:var(--brand);font-weight:700;}
+
+  /* 通用行 */
+  .trow{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line);min-height:58px;}
+  .trow:last-child{border-bottom:none;}
+  .trow .ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .trow .ico svg{width:21px;height:21px;}
+  .trow .mid{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .trow .nm{font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.2;}
+  .trow .st{font-size:12px;color:var(--ink-soft);line-height:1.25;}
+  .trow .chev{color:#C7C7CC;flex-shrink:0;}
+  .trow .chev svg{width:18px;height:18px;}
+
+  /* 开关 */
+  .switch{width:50px;height:30px;border-radius:15px;background:#E5E5EA;position:relative;flex-shrink:0;transition:.2s;}
+  .switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2);}
+  .switch.on{background:var(--on);}
+  .switch.on::after{left:23px;}
+
+  /* 分段选择 */
+  .seg{display:flex;gap:4px;background:#F1F1F4;border-radius:10px;padding:3px;flex-shrink:0;}
+  .seg span{padding:6px 12px;border-radius:8px;font-size:14.5px;color:var(--ink-soft);line-height:1;}
+  .seg span.sel{background:#fff;color:var(--brand);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1);}
+
+  .primary{margin-top:22px;height:60px;border-radius:18px;background:var(--brand);color:#fff;
+    font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 22px rgba(18,60,105,.24);}
+  .hint{margin-top:16px;font-size:12px;color:var(--ink-soft);text-align:center;}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>安心桌面 · 设置页 UI v2（完整版）</h1>
+    <p>在原字号 / 服务 / AI 基础上，补齐：声音朗读、安全防护、家人联系人、桌面外观、帮助关于。分组卡片 + 开关 + 分段选择。</p>
+  </div>
+
+  <div class="row">
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>14:30</span><span>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path fill="currentColor" d="M0 2h2v8H0zM4 0h2v10H4zM8 3h2v7H8zM12 5h2v5h-2z"/></svg>
+      </span></div>
+
+      <div class="navbar">
+        <div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="title">设置</div>
+      </div>
+
+      <div class="scroll">
+
+        <!-- 字的大小 -->
+        <div class="sec">字的大小</div>
+        <div class="card">
+          <div class="frow sel"><span class="lbl" style="font-size:20px;">标准</span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="frow"><span class="lbl" style="font-size:24px;">大</span><span class="ck"></span></div>
+          <div class="frow"><span class="lbl" style="font-size:28px;">特大</span><span class="ck"></span></div>
+          <div class="frow"><span class="lbl" style="font-size:32px;">超大</span><span class="ck"></span></div>
+        </div>
+
+        <!-- 声音与朗读 -->
+        <div class="sec">声音与朗读</div>
+        <div class="card">
+          <div class="trow">
+            <div class="mid"><span class="nm">朗读微信消息</span><span class="st">收到消息时念出来</span></div>
+            <div class="switch on"></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">朗读语速</span></div>
+            <div class="seg"><span>慢</span><span class="sel">正常</span><span>快</span></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">朗读音量</span></div>
+            <div class="seg"><span>小</span><span class="sel">中</span><span>大</span></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">来电自动接听</span><span class="st">家人来电响 3 声自动接</span></div>
+            <div class="switch"></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">整点报时</span><span class="st">每小时报一次时间</span></div>
+            <div class="switch on"></div>
+          </div>
+        </div>
+
+        <!-- 安全与防护 -->
+        <div class="sec">安全与防护</div>
+        <div class="card">
+          <div class="trow">
+            <div class="mid"><span class="nm">拦截广告与误触</span><span class="st">自动跳过广告、弹窗</span></div>
+            <div class="switch on"></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">防退出锁</span><span class="st">退出桌面需长按确认</span></div>
+            <div class="switch on"></div>
+          </div>
+          <div class="trow">
+            <div class="ico" style="background:#EAF1FB;color:#123C69;"><svg viewBox="0 0 24 24"><path d="M8 6h8v2H8zM8 11h8v2H8zM8 16h5v2H8z" fill="currentColor"/></svg></div>
+            <div class="mid"><span class="nm">允许打开的应用</span><span class="st">只放行指定的软件</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="trow">
+            <div class="ico" style="background:#FFE2E1;color:#E03C41;"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v5l-1.5 2.5h17L19 15v-5a7 7 0 0 0-7-7z" fill="currentColor"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="mid"><span class="nm">紧急呼救</span><span class="st">一键呼叫家人并发送位置</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+        <!-- 家人与联系人 -->
+        <div class="sec">家人与联系人</div>
+        <div class="card">
+          <div class="trow">
+            <div class="ico" style="background:#EEE9FF;color:#6C49F0;"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="17" cy="9" r="2.4" fill="currentColor"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M13.5 15.5c2.2.2 4 1.2 4.8 3.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="mid"><span class="nm">常用联系人</span><span class="st">打电话、视频通话用</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+        <!-- AI 助手 -->
+        <div class="sec">AI 助手（选填）</div>
+        <div class="card">
+          <div class="trow">
+            <div class="ico" style="background:#EEE9FF;color:#6C49F0;"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3" fill="currentColor"/><path d="M5 11c0 4 3 6.5 7 6.5s7-2.5 7-6.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 17.5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <div class="mid"><span class="nm">语音输入</span><span class="st">按住说话，不用打字</span></div>
+            <div class="switch"></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">音色</span><span class="st">小安 · 女声</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">联网搜索</span><span class="st">回答天气、新闻等</span></div>
+            <div class="switch"></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">对话记录</span><span class="st">查看、清除</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="trow">
+            <div class="ico" style="background:#EEE9FF;color:#6C49F0;"><svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 1 5 5c0 2.2-1.4 4-3.4 4.7L14 16h-4l.4-3.3A5 5 0 0 1 7 8a5 5 0 0 1 5-5z" fill="currentColor"/><rect x="10" y="18" width="4" height="2.4" rx="1.2" fill="currentColor"/></svg></div>
+            <div class="mid"><span class="nm">DeepSeek API Key</span><span class="st" style="color:#12A55E;">已设置（点此修改）</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+        <!-- 桌面外观 -->
+        <div class="sec">桌面外观</div>
+        <div class="card">
+          <div class="trow">
+            <div class="mid"><span class="nm">高对比模式</span><span class="st">黑底白字，看得更清</span></div>
+            <div class="switch"></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">图标大小</span></div>
+            <div class="seg"><span>小</span><span class="sel">中</span><span>大</span></div>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">卡片排序</span><span class="st">把常用的放前面</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+        <!-- 服务与权限 -->
+        <div class="sec">服务与权限</div>
+        <div class="card">
+          <div class="trow">
+            <div class="ico" style="background:#EAF1FB;color:#123C69;"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="currentColor"/></svg></div>
+            <div class="mid"><span class="nm">服务与权限引导</span><span class="st">无障碍、通知监听、悬浮窗</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+        <!-- 帮助与关于 -->
+        <div class="sec">帮助与关于</div>
+        <div class="card">
+          <div class="trow">
+            <div class="mid"><span class="nm">使用说明</span><span class="st">图文教程，一看就会</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">家人远程协助</span><span class="st">让家人帮你设置</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="trow">
+            <div class="mid"><span class="nm">关于与反馈</span><span class="st">版本 0.2.0</span></div>
+            <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+        <div class="primary">回桌面</div>
+        <div class="hint">· 开关 / 分段选择为示意，实际以最终实现为准 ·</div>
+      </div>
+    </div></div>
+  </div>
+</body>
+</html>

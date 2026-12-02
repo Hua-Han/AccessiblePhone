@@ -81,6 +81,7 @@ class ContactRepository(private val context: Context) {
             put("phone", phone ?: JSONObject.NULL)
             put("wxId", wxId ?: JSONObject.NULL)
             put("isEmergency", isEmergency)
+            put("fromSystem", fromSystem)
             put("sortOrder", sortOrder)
         }
 
@@ -91,6 +92,7 @@ class ContactRepository(private val context: Context) {
             phone = if (isNull("phone")) null else getString("phone"),
             wxId = if (isNull("wxId")) null else getString("wxId"),
             isEmergency = getBoolean("isEmergency"),
+            fromSystem = getBoolean("fromSystem"),
             sortOrder = getInt("sortOrder"),
         )
     }

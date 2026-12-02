@@ -32,12 +32,13 @@ class InterceptOverlayActivity : BaseActivity() {
             runCatching { InterceptDecision.valueOf(it) }.getOrNull()
         } ?: InterceptDecision.SUSPICIOUS
 
-        val prompt = when (decision) {
-            InterceptDecision.SUSPICIOUS -> "这可能是广告。\n您真的要安装「$sourceApp」吗？"
-            InterceptDecision.UNCERTAIN -> "这看起来像在下载软件。\n您确定要继续吗？"
-            InterceptDecision.NORMAL -> ""
+        val (title, subtitle) = when (decision) {
+            InterceptDecision.SUSPICIOUS -> "小心！可能是广告" to "这个页面想让你下载软件，请看清再点"
+            InterceptDecision.UNCERTAIN -> "小心！可能在下载软件" to "这个页面看起来像在下载软件，请看清再点"
+            InterceptDecision.NORMAL -> "" to ""
         }
-        binding.interceptTitle.text = prompt
+        binding.interceptTitle.text = title
+        binding.interceptSubtitle.text = subtitle
 
         // 红色「不是」为默认焦点（延迟到布局完成后，确保触摸模式下也聚焦）
         binding.btnNot.isFocusableInTouchMode = true
@@ -67,10 +68,10 @@ class InterceptOverlayActivity : BaseActivity() {
 
     /** 30 秒超时默认「不装」。 */
     private fun startCountdown() {
-        binding.countdown.text = "30 秒不点，就当作「不装」"
+        binding.countdown.text = "30 秒后自动选「不要」"
         timer = object : CountDownTimer(30_000L, 1_000L) {
             override fun onTick(millisUntilFinished: Long) {
-                binding.countdown.text = "${millisUntilFinished / 1000} 秒不点，就当作「不装」"
+                binding.countdown.text = "${millisUntilFinished / 1000} 秒后自动选「不要」"
             }
 
             override fun onFinish() {

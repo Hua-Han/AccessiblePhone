@@ -3,26 +3,59 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/paper"
-    android:padding="20dp">
+    android:background="@color/home_bg"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="16dp">
 
-    <TextView
+    <!-- 顶部返回栏 + 右上角删除已读 -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="@color/ink"
-        android:gravity="center"
-        android:contentDescription="@null"
-        android:text="消息" />
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <ImageView
+            android:id="@+id/message_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="start|center_vertical"
+            android:src="@drawable/ic_back"
+            android:padding="10dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="返回" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            android:contentDescription="@null"
+            android:text="消息" />
+
+        <TextView
+            android:id="@+id/message_delete_read"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:padding="8dp"
+            android:textSize="15sp"
+            android:textColor="@color/ink_soft_v2"
+            android:text="@string/msg_delete_read"
+            android:contentDescription="删除所有已读消息" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/message_empty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="60dp"
         android:textSize="26sp"
-        android:textColor="@color/ink_soft"
+        android:textColor="@color/ink_soft_v2"
         android:gravity="center"
         android:lineSpacingExtra="8dp"
         android:text="暂时没有新消息。\n有人发消息时，这里会显示并念给您听。" />
@@ -32,29 +65,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:clipToPadding="false" />
-
-    <Button
-        android:id="@+id/message_delete_read"
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="12dp"
-        android:textSize="24sp"
-        android:textColor="@color/ink"
-        android:backgroundTint="@color/paper_soft"
-        android:text="@string/msg_delete_read"
-        android:contentDescription="删除所有已读消息" />
-
-    <Button
-        android:id="@+id/message_back"
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="12dp"
-        android:textSize="24sp"
-        android:textColor="@color/paper"
-        android:backgroundTint="@color/brand"
-        android:text="@string/back_home"
-        android:contentDescription="回桌面" />
 
 </LinearLayout>

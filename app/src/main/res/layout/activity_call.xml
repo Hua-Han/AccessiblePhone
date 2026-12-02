@@ -3,41 +3,38 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/paper"
-    android:padding="20dp">
+    android:background="@color/home_bg"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="20dp">
 
-    <TextView
-        android:id="@+id/call_title"
+    <!-- 顶部：左上角浮动返回 + 居中大标题 -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="@color/ink"
-        android:gravity="center"
-        android:contentDescription="@null"
-        android:text="给谁打电话？" />
+        android:layout_height="wrap_content">
 
-    <Button
-        android:id="@+id/call_add"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:layout_marginTop="16dp"
-        android:textSize="24sp"
-        android:textColor="@color/paper"
-        android:backgroundTint="@color/brand"
-        android:text="添加联系人"
-        android:contentDescription="添加一个联系人" />
+        <ImageView
+            android:id="@+id/call_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="start|center_vertical"
+            android:src="@drawable/ic_back"
+            android:padding="10dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="返回" />
 
-    <Button
-        android:id="@+id/call_import"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:layout_marginTop="8dp"
-        android:textSize="22sp"
-        android:textColor="@color/ink"
-        android:backgroundTint="@color/paper_soft"
-        android:text="从系统通讯录导入"
-        android:contentDescription="从系统通讯录批量导入联系人" />
+        <TextView
+            android:id="@+id/call_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            android:contentDescription="@null"
+            android:text="给谁打电话？" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/call_empty"
@@ -46,32 +43,50 @@
         android:layout_weight="1"
         android:layout_marginTop="24dp"
         android:textSize="26sp"
-        android:textColor="@color/ink_soft"
+        android:textColor="@color/ink_soft_v2"
         android:gravity="center"
         android:lineSpacingExtra="8dp"
-        android:text="还没有联系人。\n点上面的「添加联系人」录入家人电话。" />
+        android:text="还没有联系人。\n点下面的「添加联系人」录入家人电话。" />
 
-    <GridLayout
-        android:id="@+id/call_grid"
+    <ScrollView
+        android:id="@+id/call_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="16dp"
-        android:columnCount="2"
-        android:rowCount="3"
-        android:alignmentMode="alignMargins"
-        android:useDefaultMargins="true"
-        android:visibility="gone" />
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <GridLayout
+            android:id="@+id/call_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true" />
+    </ScrollView>
 
     <Button
-        android:id="@+id/call_back"
+        android:id="@+id/call_add"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
+        android:layout_height="60dp"
         android:layout_marginTop="12dp"
-        android:textSize="24sp"
+        android:textSize="22sp"
+        android:textStyle="bold"
         android:textColor="@color/paper"
         android:backgroundTint="@color/brand"
-        android:text="@string/back_home"
-        android:contentDescription="回桌面" />
+        android:text="添加联系人"
+        android:contentDescription="添加一个联系人" />
+
+    <Button
+        android:id="@+id/call_import"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="8dp"
+        android:textSize="20sp"
+        android:textColor="@color/ink"
+        android:backgroundTint="@color/paper"
+        android:text="从系统通讯录导入"
+        android:contentDescription="从系统通讯录批量导入联系人" />
 
 </LinearLayout>

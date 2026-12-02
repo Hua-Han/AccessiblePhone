@@ -3,6 +3,9 @@ package com.eldershell.app.ui
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
@@ -12,6 +15,7 @@ import android.view.View
 import android.widget.GridLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -21,6 +25,7 @@ import com.eldershell.app.databinding.ActivityCallBinding
 import com.eldershell.app.perm.PermissionManager
 import com.eldershell.app.service.VideoGuideService
 import com.eldershell.core.domain.Contact
+import com.eldershell.core.domain.SpeechPriority
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -62,23 +67,41 @@ class CallActivity : BaseActivity() {
         grid.removeAllViews()
         val empty = contacts.isEmpty()
         binding.callEmpty.visibility = if (empty) View.VISIBLE else View.GONE
-        binding.callGrid.visibility = if (empty) View.GONE else View.VISIBLE
+        binding.callScroll.visibility = if (empty) View.GONE else View.VISIBLE
         if (empty) return
-        contacts.forEach { c -> grid.addView(makeContactCard(c)) }
+        contacts.forEachIndexed { index, c -> grid.addView(makeContactCard(c, index)) }
     }
 
-    private fun makeContactCard(c: Contact): View {
+    private fun makeContactCard(c: Contact, index: Int): View {
         val view = LayoutInflater.from(this).inflate(R.layout.item_contact_card, binding.callGrid, false)
-        view.findViewById<TextView>(R.id.contact_avatar).text = c.placeholderChar.toString()
+        val avatar = view.findViewById<TextView>(R.id.contact_avatar)
+        avatar.text = c.placeholderChar.toString()
+        avatar.backgroundTintList = ColorStateList.valueOf(avatarColor(index))
         view.findViewById<TextView>(R.id.contact_name).text = c.name
+        view.findViewById<TextView>(R.id.contact_phone).text = c.phone?.takeIf { it.isNotBlank() } ?: "没存电话"
+        val badge = view.findViewById<TextView>(R.id.contact_badge)
+        badge.visibility = if (c.isEmergency) View.VISIBLE else View.GONE
         view.contentDescription = "给${c.name}打电话"
         view.setOnClickListener { onContactTap(c) }
         view.layoutParams = GridLayout.LayoutParams().apply {
             width = 0
-            height = dp(150)
+            height = dp(158)
             columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
         }
         return view
+    }
+
+    /** 给不同联系人轮换头像底色，方便一眼区分。 */
+    private fun avatarColor(index: Int): Int {
+        val palette = intArrayOf(
+            0xFF2E5BFF.toInt(), // 蓝
+            0xFF17B26A.toInt(), // 绿
+            0xFF7A5CFF.toInt(), // 紫
+            0xFFE8A23B.toInt(), // 橙
+            0xFFE03C41.toInt(), // 红
+            0xFF12A5A5.toInt(), // 青
+        )
+        return palette[index % palette.size]
     }
 
     private fun onContactTap(c: Contact) {
@@ -91,6 +114,31 @@ class CallActivity : BaseActivity() {
             Toast.makeText(this, "这个联系人没有电话", Toast.LENGTH_LONG).show()
             return
         }
+        confirmCall(c, phone)
+    }
+
+    /** 打电话前先确认，避免误触：弹窗 + 语音播报，绿勾拨号、红叉取消。 */
+    private fun confirmCall(c: Contact, phone: String) {
+        ElderShellApp.app.speechManager.enqueue(
+            "打电话给${c.name}，确定吗？",
+            SpeechPriority.FEEDBACK,
+        )
+
+        val view = LayoutInflater.from(this).inflate(R.layout.dialog_call_confirm, null)
+        view.findViewById<TextView>(R.id.confirm_name).text = c.name
+        view.findViewById<TextView>(R.id.confirm_phone).text = phone
+
+        val dialog = AlertDialog.Builder(this).setView(view).create()
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        view.findViewById<View>(R.id.confirm_ok).setOnClickListener {
+            dialog.dismiss()
+            requestDial(phone)
+        }
+        view.findViewById<View>(R.id.confirm_cancel).setOnClickListener { dialog.dismiss() }
+        dialog.show()
+    }
+
+    private fun requestDial(phone: String) {
         if (PermissionManager.has(this, Manifest.permission.CALL_PHONE)) {
             dial(phone)
         } else {
@@ -99,26 +147,31 @@ class CallActivity : BaseActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // 回到本页时，若已授权，自动同步系统通讯录（删改后及时更新）。
+        if (PermissionManager.has(this, Manifest.permission.READ_CONTACTS)) {
+            syncFromSystem(showToast = false)
+        }
+    }
+
     private fun importFromSystemContacts() {
         if (!PermissionManager.has(this, Manifest.permission.READ_CONTACTS)) {
             PermissionManager.request(this, PermissionManager.READ_CONTACTS, REQ_CONTACTS)
             return
         }
-        doImport()
+        syncFromSystem(showToast = true)
     }
 
-    private fun doImport() {
-        val imported = readSystemContacts()
-        if (imported.isEmpty()) {
-            Toast.makeText(this, "系统通讯录里没有联系人", Toast.LENGTH_LONG).show()
-            return
-        }
+    private fun syncFromSystem(showToast: Boolean) {
+        val system = readSystemContacts()
         ElderShellApp.app.applicationScope.launch {
-            val existing = repo.contacts().first().mapNotNull { normalize(it.phone) }.toSet()
-            val toAdd = imported.filter { normalize(it.phone) !in existing }
-            if (toAdd.isNotEmpty()) repo.addAll(toAdd)
-            withContext(Dispatchers.Main) {
-                Toast.makeText(this@CallActivity, "已导入 ${toAdd.size} 个联系人", Toast.LENGTH_LONG).show()
+            val manual = repo.contacts().first().filter { !it.fromSystem }
+            repo.replaceAll(manual + system)
+            if (showToast) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(this@CallActivity, "已同步 ${system.size} 个联系人", Toast.LENGTH_LONG).show()
+                }
             }
         }
     }
@@ -138,13 +191,11 @@ class CallActivity : BaseActivity() {
             while (cursor.moveToNext()) {
                 val name = cursor.getString(nameIdx) ?: continue
                 val phone = cursor.getString(numIdx) ?: continue
-                result.add(Contact(id = 0L, name = name, photoUri = null, phone = phone, wxId = null, isEmergency = false, sortOrder = 0))
+                result.add(Contact(id = 0L, name = name, photoUri = null, phone = phone, wxId = null, isEmergency = false, fromSystem = true, sortOrder = 0))
             }
         }
         return result
     }
-
-    private fun normalize(phone: String?): String = phone?.filter { it.isDigit() } ?: ""
 
     private fun dial(number: String) {
         startActivity(Intent(Intent.ACTION_CALL, Uri.parse("tel:$number")))
@@ -173,7 +224,7 @@ class CallActivity : BaseActivity() {
         val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
         when (requestCode) {
             REQ_CALL -> if (granted) { pendingDial?.let { dial(it) }; pendingDial = null }
-            REQ_CONTACTS -> if (granted) doImport()
+            REQ_CONTACTS -> if (granted) syncFromSystem(showToast = true)
         }
     }
 

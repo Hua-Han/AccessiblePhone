@@ -33,6 +33,12 @@ class ElderShellApp : Application() {
         fontScaleValue = runCatching {
             runBlocking { settingsRepository.fontScale.first().value }
         }.getOrDefault(FontScale.DEFAULT.value)
+        // 防退出锁开关（无障碍服务用内存缓存即时判断）
+        exitLockEnabled = runCatching {
+            runBlocking { settingsRepository.exitLock.first() }
+        }.getOrDefault(true)
+        // 预热语音引擎（TTS 初始化是异步的，提前触发，避免首次播报延迟/漏报）
+        speechManager
     }
 
     /** 应用级协程作用域（IO），用于不随页面销毁的持久化写操作。 */
@@ -41,6 +47,14 @@ class ElderShellApp : Application() {
     /** 全局字号档位缓存（BaseActivity 在 attachBaseContext 同步读取）。 */
     @Volatile
     var fontScaleValue: Float = FontScale.DEFAULT.value
+
+    /** 防退出锁开关缓存（无障碍服务同步读取）。 */
+    @Volatile
+    var exitLockEnabled: Boolean = true
+
+    /** 防退出锁临时暂停（用户主动退出后暂停自动拉回，直到重新进入桌面）。 */
+    @Volatile
+    var exitLockPaused: Boolean = false
 
     /** 全局拦截引擎（单例）。 */
     val interceptEngine: InterceptEngine by lazy {

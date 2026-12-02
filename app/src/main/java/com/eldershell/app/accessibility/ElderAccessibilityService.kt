@@ -7,6 +7,7 @@ import android.graphics.Path
 import android.view.accessibility.AccessibilityEvent
 import com.eldershell.app.ElderShellApp
 import com.eldershell.app.ui.InterceptOverlayActivity
+import com.eldershell.app.ui.MainActivity
 import com.eldershell.core.domain.InterceptDecision
 import com.eldershell.core.domain.InterceptEngine
 import com.eldershell.core.domain.MisTouchDetector
@@ -37,6 +38,12 @@ class ElderAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         // 自己家的界面不检测
         if (pkg == packageName) return
+
+        // 防退出锁：退到系统桌面（HOME）时自动拉回安心桌面（主动退出暂停拉回）
+        if (ElderShellApp.app.exitLockEnabled && !ElderShellApp.app.exitLockPaused && isHomeLauncher(pkg)) {
+            pullBackHome()
+            return
+        }
 
         val text = collectText(root)
         if (text.isBlank() || text == lastInterceptedText) return
@@ -82,6 +89,23 @@ class ElderAccessibilityService : AccessibilityService() {
             putExtra(InterceptOverlayActivity.EXTRA_DECISION, decision.name)
         }
         startActivity(intent)
+    }
+
+    /** 当前前台是否是系统默认桌面（HOME）。 */
+    private fun isHomeLauncher(pkg: String): Boolean {
+        val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        val info = packageManager.resolveActivity(homeIntent, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+        return info?.activityInfo?.packageName == pkg
+    }
+
+    /** 退到系统桌面时拉回安心桌面。 */
+    private fun pullBackHome() {
+        runCatching {
+            val intent = Intent(this, MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+        }
     }
 
     /** 代点一个坐标（用于一键接听等，需 canPerformGestures）。 */
