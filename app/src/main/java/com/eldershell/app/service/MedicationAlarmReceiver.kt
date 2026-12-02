@@ -10,6 +10,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.eldershell.app.ElderShellApp
 import com.eldershell.app.R
+import com.eldershell.app.medication.MedicationAlarmScheduler
 import com.eldershell.app.ui.MedicationReminderActivity
 import com.eldershell.core.domain.SpeechPriority
 
@@ -22,8 +23,20 @@ class MedicationAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val name = intent.getStringExtra(EXTRA_NAME) ?: "该吃药了"
         val medId = intent.getLongExtra(EXTRA_MED_ID, -1L)
+        val minuteOfDay = intent.getIntExtra(EXTRA_MINUTE, -1)
 
         ElderShellApp.app.speechManager.enqueue("该吃${name}了", SpeechPriority.MEDICATION, "med_$medId")
+
+        // 一次性闹钟不会自己重复，这里排好明天的同一时刻
+        if (medId > 0 && minuteOfDay in 0..1439) {
+            MedicationAlarmScheduler.scheduleNextDay(
+                context,
+                medId,
+                name,
+                intent.getStringExtra(EXTRA_DOSE).orEmpty(),
+                minuteOfDay,
+            )
+        }
 
         val remind = Intent(context, MedicationReminderActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -72,6 +85,8 @@ class MedicationAlarmReceiver : BroadcastReceiver() {
         const val EXTRA_MED_ID = "med_id"
         const val EXTRA_NAME = "med_name"
         const val EXTRA_DOSE = "med_dose"
+        /** 触发这次闹钟对应的「自午夜起的分钟数」，用于排下一次。 */
+        const val EXTRA_MINUTE = "med_minute"
         private const val CHANNEL_ID = "medication"
     }
 }

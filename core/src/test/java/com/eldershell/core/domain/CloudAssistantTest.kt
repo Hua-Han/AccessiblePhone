@@ -128,4 +128,15 @@ class CloudAssistantTest {
         val ctx = DeepSeekPromptBuilder.medicationContext(meds)
         assertTrue("停用的药不该出现", !ctx.contains("停掉的药"))
     }
+
+    @Test
+    fun `任意时间点都能说成人话`() {
+        // 10:30 这种自定义时间，以前只能选早/中/晚，现在要能准确念出来
+        assertEquals("上午 10 点 30 分", DeepSeekPromptBuilder.spokenMinuteOfDay(10 * 60 + 30))
+        assertEquals("早上 8 点", DeepSeekPromptBuilder.spokenMinuteOfDay(8 * 60))
+        assertEquals("中午 12 点", DeepSeekPromptBuilder.spokenMinuteOfDay(12 * 60))
+        assertEquals("下午 3 点 5 分", DeepSeekPromptBuilder.spokenMinuteOfDay(15 * 60 + 5))
+        assertEquals("晚上 9 点", DeepSeekPromptBuilder.spokenMinuteOfDay(21 * 60))
+        assertEquals("凌晨 12 点", DeepSeekPromptBuilder.spokenMinuteOfDay(0))
+    }
 }

@@ -42,11 +42,48 @@
                 android:text="吃药提醒" />
         </FrameLayout>
 
-        <!-- 药名 -->
+        <!-- ============ 已设的提醒 ============ -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink_soft_v2"
+            android:text="已设的提醒" />
+
+        <!-- 列表由代码填充，每条带删除按钮 -->
+        <LinearLayout
+            android:id="@+id/med_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/med_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textSize="17sp"
+            android:textColor="@color/ink_soft_v2"
+            android:lineSpacingExtra="4dp"
+            android:text="还没有设过提醒。\n在下面填好药名和时间，就能设一条。" />
+
+        <!-- ============ 添加 / 修改 ============ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink_soft_v2"
+            android:text="添加一条提醒" />
+
+        <!-- 药名 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@color/ink_soft_v2"
@@ -153,6 +190,47 @@
                 android:backgroundTint="@color/choice_bg"
                 android:text="睡前" />
         </LinearLayout>
+
+        <!-- 自定义时间：不限于早中晚 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/med_pick_time"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1.6"
+                android:textSize="19sp"
+                android:textColor="@color/paper"
+                android:backgroundTint="@color/brand"
+                android:text="选其他时间" />
+
+            <Button
+                android:id="@+id/med_clear_times"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:textSize="19sp"
+                android:textColor="@color/paper"
+                android:backgroundTint="@color/line"
+                android:text="清空时间"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- 已选时间的汇总，让长辈确认选对了没有 -->
+        <TextView
+            android:id="@+id/med_times_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textSize="18sp"
+            android:textColor="@color/ink"
+            android:lineSpacingExtra="4dp"
+            android:text="还没选吃药时间" />
 
         <!-- 保存 -->
         <Button
