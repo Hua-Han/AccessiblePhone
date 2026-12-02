@@ -69,9 +69,19 @@ interface CloudAssistantClient {
      * @param history 前几轮对话（老的在前），用于消解「它 / 这个 / 那还要吗」这类指代。
      *                为空表示这是新话题的第一次提问。
      * @param text 长辈说出的整句（已转写）。
+     * @param context 本机事实上下文（如已设的吃药提醒）。为空表示没有额外信息。
+     *                这是真实数据，不是让模型发挥的素材，见 [DeepSeekPromptBuilder.medicationContext]。
      * @return 结构化意图；模型判定为「纯闲聊」时 answerText 有值。
      */
-    fun understand(history: List<ChatTurn>, text: String): CloudIntentResult
+    fun understand(
+        history: List<ChatTurn>,
+        text: String,
+        context: String?,
+    ): CloudIntentResult
+
+    /** 不带本机上下文的调用。 */
+    fun understand(history: List<ChatTurn>, text: String): CloudIntentResult =
+        understand(history, text, null)
 
     /**
      * 单轮调用（无上文）。
@@ -79,7 +89,7 @@ interface CloudAssistantClient {
      * 默认实现把 history 传空，保证老的调用点与既有测试不用改；
      * 需要上下文的场景请用上面那个重载。
      */
-    fun understand(text: String): CloudIntentResult = understand(emptyList(), text)
+    fun understand(text: String): CloudIntentResult = understand(emptyList(), text, null)
 }
 
 /** 云端调用失败（网络/鉴权/超限等），调用方应降级到本地兜底。 */

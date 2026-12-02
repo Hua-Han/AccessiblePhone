@@ -351,7 +351,7 @@ class MainActivity : BaseActivity() {
     private fun announceWeather() {
         val weather = lastWeather
         val text = weather?.spokenText() ?: "天气还没加载出来，请稍后再试"
-        ElderShellApp.app.speechManager.enqueue(text, SpeechPriority.FEEDBACK)
+        ElderShellApp.app.speechManager.enqueue(text, SpeechPriority.FEEDBACK, owner = speechOwner)
     }
 
     private fun updateClock() {
@@ -369,7 +369,12 @@ class MainActivity : BaseActivity() {
         val minute = SimpleDateFormat("mm", Locale.getDefault()).format(now).toIntOrNull() ?: 0
         if (minute == 0 && hour != lastChimeHour) {
             lastChimeHour = hour
-            ElderShellApp.app.speechManager.enqueue(spokenTime(hour, 0), SpeechPriority.FEEDBACK, "chime_$hour")
+            ElderShellApp.app.speechManager.enqueue(
+                spokenTime(hour, 0),
+                SpeechPriority.FEEDBACK,
+                dedupeKey = "chime_$hour",
+                owner = speechOwner,
+            )
         }
     }
 
@@ -381,13 +386,13 @@ class MainActivity : BaseActivity() {
         val now = Date()
         val hour = SimpleDateFormat("HH", Locale.getDefault()).format(now).toIntOrNull() ?: 12
         val minute = SimpleDateFormat("mm", Locale.getDefault()).format(now).toIntOrNull() ?: 0
-        ElderShellApp.app.speechManager.enqueue(spokenTime(hour, minute), SpeechPriority.FEEDBACK)
+        ElderShellApp.app.speechManager.enqueue(spokenTime(hour, minute), SpeechPriority.FEEDBACK, owner = speechOwner)
     }
 
     /** 点击日期 → 语音播报今天日期和星期。 */
     private fun announceDate() {
         val date = SimpleDateFormat("M月d日，EEEE", Locale.CHINA).format(Date())
-        ElderShellApp.app.speechManager.enqueue("今天是${date}", SpeechPriority.FEEDBACK)
+        ElderShellApp.app.speechManager.enqueue("今天是${date}", SpeechPriority.FEEDBACK, owner = speechOwner)
     }
 
     /** 口语化时间：现在是下午3点25分 / 现在是上午10点整。 */

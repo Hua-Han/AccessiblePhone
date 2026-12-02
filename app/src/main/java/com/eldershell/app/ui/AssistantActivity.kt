@@ -15,9 +15,15 @@ import com.eldershell.app.R
 import com.eldershell.app.ai.CloudAssistantService
 import com.eldershell.app.databinding.ActivityAssistantBinding
 import com.eldershell.core.domain.AssistantAction
+import com.eldershell.core.domain.DeepSeekPromptBuilder
 import com.eldershell.core.domain.IntentType
+import com.eldershell.core.domain.Medication
+import com.eldershell.core.domain.MedicationQa
 import com.eldershell.core.domain.SpeechPriority
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -53,6 +59,12 @@ class AssistantActivity : BaseActivity() {
             Toast.makeText(this, "语音输入正在准备中，先用打字问问吧。", Toast.LENGTH_SHORT).show()
         }
 
+        // 外部（语音识别、其他页面）可以把一句话带进来，先填好，长辈确认后再发送
+        intent.getStringExtra(EXTRA_QUERY)?.takeIf { it.isNotBlank() }?.let { q ->
+            binding.aiInput.setText(q)
+            binding.aiInput.setSelection(q.length)
+        }
+
         // 页面被重建（旋屏、回收后再进）也把刚才的对话恢复出来。
         renderTranscript(scrollToNewest = true)
     }
@@ -68,6 +80,9 @@ class AssistantActivity : BaseActivity() {
     }
 
     private fun handleText(text: String) {
+        // 开新一问：先把上一轮还在念的回答打断，别新旧两段叠在一起念
+        ElderShellApp.app.speechManager.stopOwner(speechOwner)
+
         // 1. 本地即时回答（不依赖联网/云端）
         val quick = localQuickAnswer(text)
         if (quick != null) {
@@ -79,8 +94,23 @@ class AssistantActivity : BaseActivity() {
         pendingNote = "正在想……"
         renderTranscript(scrollToNewest = true)
         lifecycleScope.launch {
+            // 本机吃药提醒：既是发给模型的事实，也是没网时的本地答案
+            val meds = withContext(Dispatchers.IO) {
+                runCatching { ElderShellApp.app.medicationRepository.medications().first() }
+                    .getOrDefault(emptyList())
+            }
+            val medContext = DeepSeekPromptBuilder.medicationContext(meds)
             val hasKey = cloud.hasApiKey()
-            val action = cloud.understand(text, session.history())
+
+            // 没有 API Key 时，吃药提醒这类纯本机事实也能答，不必联网
+            val localMed = if (hasKey) null else localMedicationAnswer(text, meds)
+            if (localMed != null) {
+                pendingNote = null
+                appendTurn(text, localMed, speak = true)
+                return@launch
+            }
+
+            val action = cloud.understand(text, session.history(), medContext)
             pendingNote = null
 
             if (action == null) {
@@ -120,7 +150,12 @@ class AssistantActivity : BaseActivity() {
         session.append(userText, answerText)
         renderTranscript(scrollToNewest = true)
         if (speak) {
-            ElderShellApp.app.speechManager.enqueue(answerText, SpeechPriority.AI_ANSWER)
+            // 挂上本页归属：离开「问 AI」时这段朗读会跟着停
+            ElderShellApp.app.speechManager.enqueue(
+                answerText,
+                SpeechPriority.AI_ANSWER,
+                owner = speechOwner,
+            )
         }
     }
 
@@ -222,6 +257,13 @@ class AssistantActivity : BaseActivity() {
         return null
     }
 
+    /**
+     * 本地回答「吃药提醒」相关的问题：数据就在本机，不需要模型。
+     * 判定规则在 [MedicationQa] 里，纯函数、有单测。
+     */
+    private fun localMedicationAnswer(text: String, meds: List<Medication>): String? =
+        MedicationQa.answer(text, meds)
+
     private fun spokenNow(): String {
         val c = Calendar.getInstance()
         val hour = c.get(Calendar.HOUR_OF_DAY)
@@ -277,6 +319,9 @@ class AssistantActivity : BaseActivity() {
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     companion object {
+        /** 外部带进来的初始问题（语音识别结果等）。 */
+        const val EXTRA_QUERY = "query"
+
         private const val GREETING = "您好呀，我是小安。身体、吃药、吃喝、出门、手机怎么用、遇上骗子，您都可以问我。"
 
         /** 只问时间：「几点」「现在几点了」「什么时间了」 */

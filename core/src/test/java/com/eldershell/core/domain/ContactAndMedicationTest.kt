@@ -9,7 +9,7 @@ import org.junit.Test
 class ContactListTest {
 
     private fun c(id: Long, name: String, emergency: Boolean, order: Int) =
-        Contact(id, name, null, null, null, emergency, order)
+        Contact(id, name, null, null, null, emergency, sortOrder = order)
 
     @Test
     fun `紧急联系人永远排第一`() {

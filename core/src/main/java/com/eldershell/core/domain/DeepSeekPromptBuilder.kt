@@ -50,6 +50,12 @@ class DeepSeekPromptBuilder {
             "- 换了新话题，就按新话题答，不要硬扯回上面。\n" +
             "- 实在拿不准长辈指的是哪件事，就问一句「您是说刚才说的那个吗」，别自己猜错。\n" +
             "\n" +
+            "【本机的吃药提醒】\n" +
+            "除了对话，还会把它本机「吃药提醒」页里已经设好的内容发给你。\n" +
+            "- 长辈问「我什么时候吃药」「我设了哪些提醒」「我今天还要吃几次」，一律按那份设置回答，不要自己编药名和时间。\n" +
+            "- 那份设置里没有的药，不要假装设过；长辈问起就说「这个还没设，我帮您去设」。\n" +
+            "- 那份设置是长辈自己填的，不代表医嘱。长辈问该不该吃、吃多少合适，要提醒听医生的。\n" +
+            "\n" +
             "【绝对不做的】\n" +
             "不替长辈转账、汇款、付款、输密码、扫脸认证。\n" +
             "不替长辈发消息、发微信、代注册、代登录、代装软件。\n" +
@@ -86,5 +92,49 @@ class DeepSeekPromptBuilder {
             } else {
                 "长辈说：\"$rawText\"\n请理解这句话并输出结构化 JSON。"
             }
+
+        /**
+         * 把本机「吃药提醒」整理成一段上下文，随请求一起发给模型。
+         *
+         * 长辈问「我什么时候吃药」时，模型必须知道他自己设的是什么，
+         * 否则只能给一句「按医嘱服用」，等于没答。
+         * 没有设置时也要明确说「没设过」，避免模型瞎编一个时间。
+         */
+        fun medicationContext(meds: List<Medication>): String {
+            val active = meds.filter { it.enabled }
+            val sb = StringBuilder("【长辈本机已设好的吃药提醒】\n")
+            if (active.isEmpty()) {
+                sb.append("目前一条都没设。长辈问起，就说还没设，可以带他去「吃药提醒」页设一下。")
+                return sb.toString()
+            }
+            active.forEach { med ->
+                val times = med.sortedTimes.joinToString("、") { spokenMinuteOfDay(it) }
+                sb.append("- ${med.name}：一次${med.dose}，$times")
+                med.note?.takeIf { it.isNotBlank() }?.let { sb.append("，备注：$it") }
+                sb.append("\n")
+            }
+            sb.append("以上是长辈自己填的设置，回答相关问题时以这份为准。")
+            return sb.toString()
+        }
+
+        /** 把「自午夜起的分钟数」说成人话：8:00 → 早上 8 点；12:30 → 中午 12 点 30 分。 */
+        fun spokenMinuteOfDay(minuteOfDay: Int): String {
+            val h = (minuteOfDay / 60).coerceIn(0, 23)
+            val m = (minuteOfDay % 60).coerceIn(0, 59)
+            val part = when (h) {
+                in 0..4 -> "凌晨"
+                in 5..8 -> "早上"
+                in 9..11 -> "上午"
+                12 -> "中午"
+                in 13..17 -> "下午"
+                else -> "晚上"
+            }
+            val h12 = when {
+                h == 0 -> 12
+                h > 12 -> h - 12
+                else -> h
+            }
+            return if (m == 0) "$part $h12 点" else "$part $h12 点 $m 分"
+        }
     }
 }

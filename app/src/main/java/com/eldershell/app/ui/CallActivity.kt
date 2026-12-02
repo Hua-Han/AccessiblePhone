@@ -122,6 +122,7 @@ class CallActivity : BaseActivity() {
         ElderShellApp.app.speechManager.enqueue(
             "打电话给${c.name}，确定吗？",
             SpeechPriority.FEEDBACK,
+            owner = speechOwner,
         )
 
         val view = LayoutInflater.from(this).inflate(R.layout.dialog_call_confirm, null)

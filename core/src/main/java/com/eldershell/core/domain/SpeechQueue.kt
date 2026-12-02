@@ -25,6 +25,14 @@ data class SpeechItem(
     val dedupeKey: String? = null,
     /** 产生时间，由调用方传入，便于测试。 */
     val createdAtMs: Long,
+    /**
+     * 这条语音是谁发起的（页面类名之类）。
+     *
+     * 有归属的播报，在发起它的页面退出时会一起停掉——
+     * 长辈离开「问 AI」或「看消息」后，不该还在背景里念上一条回答。
+     * 系统级播报（吃药闹钟、来电、防诈）留空，不随页面退出被清掉。
+     */
+    val owner: String? = null,
 )
 
 /**
@@ -84,6 +92,18 @@ class SpeechQueue(
     /** 清空队列（例如 TalkBack 接管时）。 */
     fun clear() {
         items.clear()
+    }
+
+    /**
+     * 移除某个页面发起的待播报项（页面退出时用）。
+     *
+     * 只动带该 [owner] 的条目，系统级播报（owner 为空）和其他页面的不受影响。
+     * @return 实际移除的条数。
+     */
+    fun removeByOwner(owner: String): Int {
+        val before = items.size
+        items.removeAll { it.owner == owner }
+        return before - items.size
     }
 
     /** 按优先级列出当前队列（供测试与调试）。 */

@@ -27,8 +27,12 @@ class DeepSeekClient(
     private val httpExecutor: ((String, String, String) -> String)? = null,
 ) : CloudAssistantClient {
 
-    override fun understand(history: List<ChatTurn>, text: String): CloudIntentResult {
-        val body = buildRequestBody(history, text)
+    override fun understand(
+        history: List<ChatTurn>,
+        text: String,
+        context: String?,
+    ): CloudIntentResult {
+        val body = buildRequestBody(history, text, context)
         val raw = if (httpExecutor != null) {
             httpExecutor.invoke(baseUrl, apiKey, body)
         } else {
@@ -40,17 +44,32 @@ class DeepSeekClient(
     /**
      * 构造发给 DeepSeek 的请求体（OpenAI chat.completions 格式）。
      *
-     * 消息顺序：system → 历史里交替的 user/assistant → 本次 user。
+     * 消息顺序：system（角色与规则）→ system（本机事实，如吃药提醒）
+     * → 历史里交替的 user/assistant → 本次 user。
+     *
+     * 本机事实单独放一条 system，而不是塞进对话里：
+     * 它每轮都要以「事实」的身份出现，不能让模型当成上文聊天内容去复述。
      * 历史里的 assistant 存的是当时给长辈看的那段话（不是 JSON 外壳），
      * 这样模型读到的是一段自然的聊天记录，而不是一堆结构化噪音。
      */
-    private fun buildRequestBody(history: List<ChatTurn>, text: String): String {
+    private fun buildRequestBody(
+        history: List<ChatTurn>,
+        text: String,
+        context: String?,
+    ): String {
         val messages = org.json.JSONArray()
 
         messages.put(JSONObject().apply {
             put("role", "system")
             put("content", DeepSeekPromptBuilder.SYSTEM_PROMPT)
         })
+
+        if (!context.isNullOrBlank()) {
+            messages.put(JSONObject().apply {
+                put("role", "system")
+                put("content", context)
+            })
+        }
 
         history.forEach { turn ->
             messages.put(JSONObject().apply {

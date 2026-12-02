@@ -149,4 +149,42 @@ class DeepSeekClientTest {
         assertTrue(capturedBody.contains("长辈说："))
         assertTrue(!capturedBody.contains("接着说"))
     }
+
+    @Test
+    fun `本机吃药提醒会作为独立 system 消息发给模型`() {
+        var capturedBody = ""
+        DeepSeekClient(
+            apiKey = "test-key",
+            httpExecutor = { _, _, body ->
+                capturedBody = body
+                openAiResponse("""{"intent":"answer","action":"","target":"","time":"","medication":"","search":"","answer":"您早上八点吃降压药"}""")
+            },
+        ).understand(
+            emptyList(),
+            "我什么时候吃药",
+            "【长辈本机已设好的吃药提醒】\n- 降压药：一次一片，早上 8 点\n",
+        )
+
+        // 上下文要真的进请求
+        assertTrue(capturedBody.contains("降压药"))
+        assertTrue(capturedBody.contains("早上 8 点"))
+        // 两条 system：一条角色提示词，一条本机事实
+        val systemCount = Regex("\"role\":\\s*\"system\"").findAll(capturedBody).count()
+        assertEquals(2, systemCount)
+    }
+
+    @Test
+    fun `没有本机上下文时只有一条 system`() {
+        var capturedBody = ""
+        DeepSeekClient(
+            apiKey = "test-key",
+            httpExecutor = { _, _, body ->
+                capturedBody = body
+                openAiResponse("""{"intent":"answer","action":"","target":"","time":"","medication":"","search":"","answer":"好的"}""")
+            },
+        ).understand(emptyList(), "你好", null)
+
+        val systemCount = Regex("\"role\":\\s*\"system\"").findAll(capturedBody).count()
+        assertEquals(1, systemCount)
+    }
 }

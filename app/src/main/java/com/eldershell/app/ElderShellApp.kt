@@ -2,6 +2,8 @@ package com.eldershell.app
 
 import android.app.Application
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import com.eldershell.app.data.ContactRepository
 import com.eldershell.app.data.MedicationRepository
 import com.eldershell.app.data.MessageRepository
@@ -15,7 +17,6 @@ import com.eldershell.core.domain.SpeechQueue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 /**
@@ -29,16 +30,19 @@ class ElderShellApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
-        // 启动时同步读取一次字号，供 BaseActivity 在 attachBaseContext 阶段使用
-        fontScaleValue = runCatching {
-            runBlocking { settingsRepository.fontScale.first().value }
-        }.getOrDefault(FontScale.DEFAULT.value)
-        // 防退出锁开关（无障碍服务用内存缓存即时判断）
-        exitLockEnabled = runCatching {
-            runBlocking { settingsRepository.exitLock.first() }
-        }.getOrDefault(true)
-        // 预热语音引擎（TTS 初始化是异步的，提前触发，避免首次播报延迟/漏报）
-        speechManager
+
+        // 字号要在 attachBaseContext 里同步拿到，所以这里必须阻塞一次。
+        // 但只读一次：以前分成两次 runBlocking，等于把 DataStore 首次解析做了两遍，
+        // 系统拉起 NotificationListener 这类服务时会一起等，冷启动容易拖成 ANR。
+        val snapshot = runCatching {
+            runBlocking { settingsRepository.startupSnapshot() }
+        }.getOrNull()
+        fontScaleValue = snapshot?.fontScale?.value ?: FontScale.DEFAULT.value
+        exitLockEnabled = snapshot?.exitLock ?: true
+
+        // 预热语音引擎：TTS 绑定是异步且耗时的，放到消息队列尾部，
+        // 不占用应用/服务启动的时间预算（否则通知监听服务会被判超时）。
+        Handler(Looper.getMainLooper()).post { speechManager }
     }
 
     /** 应用级协程作用域（IO），用于不随页面销毁的持久化写操作。 */

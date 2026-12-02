@@ -10,19 +10,19 @@ class DomainModelTest {
 
     @Test
     fun `联系人无照片时占位字符取姓名首字`() {
-        val c = Contact(1, "张小敏", null, "13800000000", null, false, 0)
+        val c = Contact(1, "张小敏", null, "13800000000", null, false, sortOrder = 0)
         assertEquals('张', c.placeholderChar)
     }
 
     @Test
     fun `联系人姓名为空时占位字符回退为问号`() {
-        val c = Contact(1, "  ", null, null, null, false, 0)
+        val c = Contact(1, "  ", null, null, null, false, sortOrder = 0)
         assertEquals('?', c.placeholderChar)
     }
 
     @Test
     fun `联系人英文姓名取首字母`() {
-        val c = Contact(1, "Mike", null, null, null, false, 0)
+        val c = Contact(1, "Mike", null, null, null, false, sortOrder = 0)
         assertEquals('M', c.placeholderChar)
     }
 

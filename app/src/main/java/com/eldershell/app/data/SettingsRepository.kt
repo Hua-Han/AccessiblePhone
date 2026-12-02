@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
 import com.eldershell.core.domain.FontScale
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /**
@@ -23,6 +24,22 @@ class SettingsRepository(private val context: Context) {
         context.elderDataStore.edit { it[KEY_FONT_SCALE] = scale.value }
     }
 
+    /**
+     * 一次性读出启动需要的设置。
+     *
+     * Application.onCreate 必须同步拿到字号（attachBaseContext 要用），
+     * 以前分两次 runBlocking 读，等于把 DataStore 的首次解析做了两遍，
+     * 冷启动时会把 NotificationListener 之类被系统拉起的服务拖到 ANR。
+     */
+    suspend fun startupSnapshot(): StartupSettings {
+        val prefs = context.elderDataStore.data.first()
+        return StartupSettings(
+            fontScale = FontScale.fromValue(prefs[KEY_FONT_SCALE] ?: FontScale.DEFAULT.value)
+                ?: FontScale.DEFAULT,
+            exitLock = prefs[KEY_EXIT_LOCK] ?: true,
+        )
+    }
+
     /** 防退出锁（默认开启）。 */
     val exitLock: Flow<Boolean> = context.elderDataStore.data.map { prefs ->
         prefs[KEY_EXIT_LOCK] ?: true
@@ -31,6 +48,12 @@ class SettingsRepository(private val context: Context) {
     suspend fun setExitLock(enabled: Boolean) {
         context.elderDataStore.edit { it[KEY_EXIT_LOCK] = enabled }
     }
+
+    /** 启动时一次性读出的设置。 */
+    data class StartupSettings(
+        val fontScale: FontScale,
+        val exitLock: Boolean,
+    )
 
     private companion object {
         val KEY_FONT_SCALE = floatPreferencesKey("font_scale")

@@ -90,4 +90,42 @@ class CloudAssistantTest {
         // 禁止把 markdown 排版符号念给长辈
         assertTrue("未禁止星号表情等符号", p.contains("星号") && p.contains("表情符号"))
     }
+
+    @Test
+    fun `吃药提醒会整理成可读上下文`() {
+        val meds = listOf(
+            Medication(
+                id = 1, name = "降压药", dose = "一片",
+                times = listOf(8 * 60, 18 * 60), note = "饭后", enabled = true,
+            ),
+            Medication(
+                id = 2, name = "钙片", dose = "两片",
+                times = listOf(12 * 60 + 30), note = null, enabled = true,
+            ),
+        )
+        val ctx = DeepSeekPromptBuilder.medicationContext(meds)
+
+        // 药名、剂量、口语化时间都要在
+        assertTrue(ctx.contains("降压药"))
+        assertTrue(ctx.contains("一片"))
+        assertTrue(ctx.contains("早上 8 点"))
+        assertTrue(ctx.contains("晚上 6 点"))
+        assertTrue(ctx.contains("中午 12 点 30 分"))
+        assertTrue(ctx.contains("饭后"))
+    }
+
+    @Test
+    fun `没有吃药提醒时明确说明没设过`() {
+        val ctx = DeepSeekPromptBuilder.medicationContext(emptyList())
+        assertTrue(ctx.contains("没设"))
+    }
+
+    @Test
+    fun `停用的提醒不出现在上下文里`() {
+        val meds = listOf(
+            Medication(id = 1, name = "停掉的药", dose = "一片", times = listOf(480), note = null, enabled = false),
+        )
+        val ctx = DeepSeekPromptBuilder.medicationContext(meds)
+        assertTrue("停用的药不该出现", !ctx.contains("停掉的药"))
+    }
 }

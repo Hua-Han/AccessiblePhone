@@ -32,11 +32,14 @@ class CloudAssistantService(private val context: Context) {
     /**
      * 理解一句话，返回领域动作。
      *
+     * @param history 前几轮对话，用于消解「它 / 这个 / 那还要吗」这类指代。
+     * @param context 本机事实（已设的吃药提醒等），随请求一起发给模型。
      * @return 解析出的动作；云端与本地都识别不了时返回 null（走「没听清」）。
      */
     suspend fun understand(
         rawText: String,
         history: List<ChatTurn> = emptyList(),
+        context: String? = null,
     ): AssistantAction? = withContext(Dispatchers.IO) {
         val key = configStore.apiKey()
         lastError = null
@@ -47,7 +50,7 @@ class CloudAssistantService(private val context: Context) {
 
         val client: CloudAssistantClient = DeepSeekClient(apiKey = key)
         try {
-            val result = client.understand(history, rawText)
+            val result = client.understand(history, rawText, context)
             val action = result.toAction()
             if (action == null) lastError = "模型返回的内容无法解析成动作"
             action ?: localParser.parseLocalFallback(rawText)

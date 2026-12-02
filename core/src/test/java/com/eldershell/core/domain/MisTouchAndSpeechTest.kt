@@ -163,4 +163,26 @@ class SpeechQueueTest {
         assertNull(q.peek())
         assertTrue(q.isEmpty())
     }
+
+    @Test
+    fun `按归属移除只清掉那一页的播报`() {
+        val q = SpeechQueue()
+        q.enqueue(item("ai", SpeechPriority.AI_ANSWER, 1000).copy(owner = "ui.AssistantActivity"))
+        q.enqueue(item("msg", SpeechPriority.NEW_MESSAGE, 1001).copy(owner = "ui.MessageActivity"))
+        // 系统级播报没有归属，不该被页面退出误伤
+        q.enqueue(item("med", SpeechPriority.MEDICATION, 1002))
+
+        val removed = q.removeByOwner("ui.AssistantActivity")
+        assertEquals(1, removed)
+        val left = q.snapshot().map { it.id }
+        assertEquals(listOf("med", "msg"), left)
+    }
+
+    @Test
+    fun `没有归属的播报不会被清理`() {
+        val q = SpeechQueue()
+        q.enqueue(item("med", SpeechPriority.MEDICATION, 1000))
+        assertEquals(0, q.removeByOwner("ui.AssistantActivity"))
+        assertEquals(1, q.size())
+    }
 }
